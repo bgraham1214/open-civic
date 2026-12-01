@@ -76,8 +76,17 @@ class Restrictions(unittest.TestCase):
             "Conduct public hearing to amend The Animal Ordinance to enact certain restrictions on retail sales of dogs & "
             "cats. Amendment made by Commissioner Crist at 5/3/2017 Board meeting.",
             "Receive a presentation from Hillsborough County Sheriff's Office... Moved to waive the rules & proceed to Item B-13.",
+            # Dec 1, 2026: one applicant's own request, quoting a use name or a condition
+            "2025-7-CU Project/Applicant:Kenneth Bryant Location:6371 Wolfe Rd., Milton Zoned:AGRR Request:Conditional Use "
+            "request to allow Restricted Sales and Services, specifically a self-serve ice machine, within an AGRR District.",
+            "A request to for reconsideration of a required condition in Resolution 25-294 ... Construction activities "
+            "would be restricted to daylight hours.",
         ):
             self.assertEqual(spot(text), [], text)
+        # a moratorium that lists conditional use approvals among what it pauses is still one
+        self.assertTrue(spot("An Ordinance Establishing a Temporary Moratorium on the Acceptance, Processing, Review, "
+                             "Approval, or Issuance of Building Permits, Rezonings, Site Plans, Conditional Use Approvals, "
+                             "Variances for data centers"))
 
 
 class BusinessBreaks(unittest.TestCase):
