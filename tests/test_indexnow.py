@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright 2026 Brock Graham and Open Civic Web contributors
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -80,10 +82,13 @@ class IndexNow(unittest.TestCase):
             indexnow.prepare(site)
             orig = indexnow.key_served
             indexnow.key_served = lambda *a, **k: False   # the site isn't serving the key: nothing is sent
-            try:
-                indexnow.main(["submit", "--site", str(site), "--record", str(rec)])
+            err = io.StringIO()
+            try:  # its "::warning::" line is kept out of the run log, where GitHub showed it as a real warning
+                with contextlib.redirect_stderr(err):
+                    indexnow.main(["submit", "--site", str(site), "--record", str(rec)])
             finally:
                 indexnow.key_served = orig
+            self.assertIn("key file isn't being served", err.getvalue())
             self.assertEqual(json.loads(rec.read_text()), {})   # so the next run sends a.html again
 
 
