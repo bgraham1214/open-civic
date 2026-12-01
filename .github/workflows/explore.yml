@@ -35,6 +35,10 @@ jobs:
               name = hashlib.sha256(url.encode()).hexdigest()[:12]
               try:
                   body, ctype = f.download(url)
+                  if len(body) > 90_000_000:  # GitHub refuses files over 100 MB, and the push would lose every file
+                      index.append({"url": url, "error": f"skipped: {len(body):,} bytes, over the 90 MB cap"})
+                      print(index[-1])
+                      continue
                   ext = "json" if "json" in ctype else "html" if "html" in ctype else "pdf" if body[:5] == b"%PDF-" else "txt"
                   if ext != "pdf":  # never save signed storage URLs
                       body = redact_signed_urls(body.decode("utf-8", "replace")).encode("utf-8")
