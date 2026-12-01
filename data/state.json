@@ -2764,7 +2764,7 @@
   "body": "Board of County Commissioners (Board of County Commissioners)",
   "page": "https://pascocofl.portal.civicclerk.com/event/2961/files",
   "listed": true,
-  "last_checked": "2026-11-24T19:55:40Z",
+  "last_checked": "2026-12-01T20:59:47Z",
   "sha256": "f59e98a7410a6ed5f8a364dfd348de294c2f6da3c35db916f4043052d415cbd6",
   "bytes": 1223634,
   "content_type": "application/pdf",
@@ -2840,7 +2840,7 @@
   "body": "Villages of Pasadena Hills Planning and Policy Committee (Village of Pasadena Hills Planning and Policy)",
   "page": "https://pascocofl.portal.civicclerk.com/event/1928/files",
   "listed": true,
-  "last_checked": "2026-11-24T19:55:41Z",
+  "last_checked": "2026-12-01T20:59:48Z",
   "sha256": "fe58626a01071a72c3e1a4dac728fc734f3a6db35ada887838c2306e94622fc3",
   "bytes": 160982,
   "content_type": "application/pdf",
@@ -8161,7 +8161,7 @@
   "date": "2026-12-01",
   "body": "City Council Meeting (City Council)",
   "page": "https://templeterracefl.portal.civicclerk.com/event/1066/files",
-  "listed": true,
+  "listed": false,
   "last_checked": "2026-11-26T18:50:05Z",
   "sha256": "5a5438d7e55f212f07e6359bef6c54f2d4f1aa2ce18bf7edb0e1c8ce807bda12",
   "bytes": 150862,
@@ -8169,7 +8169,8 @@
   "ext": "pdf",
   "last_changed": "2026-11-26T18:50:05Z",
   "copy_url": "https://github.com/bgraham1214/open-civic/releases/download/files/5a5438d7e55f212f07e6359bef6c54f2d4f1aa2ce18bf7edb0e1c8ce807bda12.pdf",
-  "first_seen": "2026-11-26T18:50:05Z"
+  "first_seen": "2026-11-26T18:50:05Z",
+  "unlisted_at": "2026-12-01T20:59:48Z"
  },
  "civicclerk:templeterracefl:7243": {
   "key": "civicclerk:templeterracefl:7243",
@@ -8189,6 +8190,25 @@
   "last_changed": "2026-11-26T18:50:06Z",
   "copy_url": "https://github.com/bgraham1214/open-civic/releases/download/files/01442a9c9547749a4575721596d44bdb1a79fe13ddaa33de65460d58c08fb086.pdf",
   "first_seen": "2026-11-26T18:50:06Z"
+ },
+ "civicclerk:templeterracefl:7244": {
+  "key": "civicclerk:templeterracefl:7244",
+  "source": "civicclerk",
+  "url": "https://templeterracefl.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7244,plainText=false)",
+  "title": "City Council Agenda 12-01-26 v2",
+  "kind": "Agenda",
+  "date": "2026-12-01",
+  "body": "City Council Meeting (City Council)",
+  "page": "https://templeterracefl.portal.civicclerk.com/event/1066/files",
+  "listed": true,
+  "last_checked": "2026-12-01T20:59:45Z",
+  "sha256": "aafe6a6dcb7ab1c946afec861f00ca3146bf774fdeafbbfda03cf1e27404e496",
+  "bytes": 151704,
+  "content_type": "application/pdf",
+  "ext": "pdf",
+  "last_changed": "2026-12-01T20:59:45Z",
+  "copy_url": "https://github.com/bgraham1214/open-civic/releases/download/files/aafe6a6dcb7ab1c946afec861f00ca3146bf774fdeafbbfda03cf1e27404e496.pdf",
+  "first_seen": "2026-12-01T20:59:45Z"
  },
  "civicplus_archive:www.templeterrace.gov:9070": {
   "key": "civicplus_archive:www.templeterrace.gov:9070",
