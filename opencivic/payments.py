@@ -438,9 +438,10 @@ def _gaps(registers: list[dict], days: int = 14) -> str:
 
 
 def section_html(clerk: str, name: str, rows: list[dict], registers: dict[str, dict], approvals: list[dict],
-                 depth: int) -> str:
+                 depth: int, alone: bool = False) -> str:
     """'Payments the Clerk recorded' for one company. approvals: [{date, amount}] of this government's
-    approved decisions for it, for same-amount notes."""
+    approved decisions for it, for same-amount notes. alone: a payee's own page (moneypages.py), with no
+    decisions above it."""
     from . import site
     from .jurisdictions import JURISDICTIONS
     c = CLERKS[clerk]
@@ -509,7 +510,11 @@ def section_html(clerk: str, name: str, rows: list[dict], registers: dict[str, d
         have = (f"the week ending {site.long_date(weeks[0])}" if len(weeks) == 1 else
                 f"{len(weeks)} weeks, ending {site.long_date(weeks[0])} through {site.long_date(weeks[-1])}")
         note = "Account names are as the register prints them, cut at 25 characters."
-    if agenda:
+    if alone:
+        fair = (f"{source} " if agenda else "These are payments actually sent, read from the Clerk's weekly payment "
+                f"registers; we have {_e(have)}, and the Clerk keeps {_e(c['kept_online'])} online. ") + (
+            "No payment here doesn't mean none was made. Payees the Clerk blacked out are left out.")
+    elif agenda:
         fair = f"""{source} The decisions above are permissions to spend up to an amount. The lists don't say which
 decision a payment belongs to; a payment is shown beside a decision only when the amounts are the same, and that
 match is the machine's, not the Clerk's. No payment here doesn't mean none was made. Payees the Clerk blacked out

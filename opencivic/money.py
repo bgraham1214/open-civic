@@ -447,7 +447,7 @@ def collect(by_meeting: dict[str, dict[str, list[dict]]]) -> dict[str, dict]:
 
 
 def _slugs(companies: dict[str, dict]) -> dict[str, str]:
-    out, used = {}, defaultdict(int)
+    out, used = {}, defaultdict(int, {"all": 1, "second-look": 1})  # companies/all.html, companies/second-look.html
     for k in sorted(companies, key=lambda k: (-companies[k]["approved_total"], k)):
         s = slug(companies[k]["name"])
         used[s] += 1
@@ -501,7 +501,9 @@ grant or incentive), the decision is listed on the company's page.</p>
 <ul>
 <li><strong>Amounts are what a board approved, not what was paid.</strong> They're the figure the wording
 names for that company, usually a contract's ceiling ("not to exceed"). A contract can end up costing less, or
-more after change orders. Payment records aren't collected yet.</li>
+more after change orders. Money actually paid is shown only where a county Clerk's payment records are read
+(Pasco, Collier and Santa Rosa counties: <a href="#paid">Money actually paid</a>), and only beside a decision when
+the amounts are the same.</li>
 <li><strong>Totals count only decisions that passed.</strong> Items still on an agenda, or that failed, are
 listed but not counted.</li>
 <li>When one item names several companies, each gets the amount written after its name; if the wording
@@ -715,7 +717,7 @@ def company_html(c: dict, s: str, pay: dict | None = None) -> str:
  f'not counted above.</p><ol class="decisions">' + "".join(decision_html(x, 1) for x in others) + "</ol>" if others else ""}{_payments_html(c, pay) if pay else ""}"""
     org ={"@type": "Organization", "name": c["name"], "alternateName": spellings[1:] or None}
     return site.page(f"{c['name']}: public money approved", body, 1, path=f"companies/{s}.html",
-                     crumbs=[("Money to companies", "companies.html")], here=c["name"],
+                     crumbs=[("Money", "companies.html")], here=c["name"],
                      description=(f"{c['name']}: {dollars(c['approved_total'])} approved in {c['approved_n']} decisions "
                                   f"by {', '.join(_gov(g) for g in c['governments'])}, each with its vote and official record."),
                      jsonld=[{"@type": "AboutPage", "about": org}])
@@ -955,7 +957,7 @@ choice above. <a href="{up}top-companies.html">Every government we follow</a>.</
 }})();
 </script>"""
     path = "top-companies.html" if f["kind"] == "all" else f"top-companies/{f['key']}.html"
-    crumbs = [("Money to companies", "companies.html")] + ([("Top companies", "top-companies.html")] if depth else [])
+    crumbs = [("Money", "companies.html")] + ([("Top companies", "top-companies.html")] if depth else [])
     return site.page(title, body, depth, path=path, crumbs=crumbs, here=f.get("short") or "Top companies",
                      description=(f"The ten companies {where} approved the most money for, and the ten with the most "
                                   f"contracts, since January 2025, each linked to its decisions and the official record."),
@@ -983,13 +985,12 @@ def _payments_html(c: dict, pay: dict) -> str:
     return "".join(parts)
 
 
-def write(by_meeting: dict, out: Path, data_dir: Path | None = None) -> dict:
+def write(by_meeting: dict, out: Path, data_dir: Path | None = None, today: str = "") -> dict:
     companies = collect(by_meeting)
     from . import payments
     pay_data = payments.load(data_dir) if data_dir else {}
     slugs = _slugs(companies)
     (out / "companies").mkdir(parents=True, exist_ok=True)
-    (out / "companies.html").write_text(index_html(companies, slugs), "utf-8")
     have_votes = {g for g, by_date in by_meeting.items() for rows in by_date.values() for r in rows if r["votes"]}
     collected = {g for g, by_date in by_meeting.items() if any(by_date.values())}
     tops = write_top(companies, slugs, out, have_votes, collected)
@@ -1005,7 +1006,10 @@ def write(by_meeting: dict, out: Path, data_dir: Path | None = None) -> dict:
     import csv
     with open(out / "companies.csv", "w", encoding="utf-8", newline="") as fh:
         csv.writer(fh).writerows(csv_rows(companies))
+    from . import moneypages  # the front door, a page per government, payments by Clerk (Dec 1, 2026)
+    from datetime import date
+    pages = moneypages.write(companies, slugs, pay_data, out, collected, today or date.today().isoformat())
     flagged = {x["row"]["item"]["key"] for c in companies.values() for x in c["paid"] if x["flags"]}
     return {"companies": len(companies), "approved_total": round(sum(c["approved_total"] for c in companies.values())),
             "flagged_decisions": len(flagged), "top_lists": tops,
-            "payments": {"lines": pay_counts, "companies_with_payments": with_payments}}
+            "payments": {"lines": pay_counts, "companies_with_payments": with_payments}, "pages": pages}
