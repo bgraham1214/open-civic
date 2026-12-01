@@ -16,8 +16,8 @@ year. A government is flagged when something has been quiet for twice that gap (
 QUIET_FLOOR days, so a holiday break isn't an alarm):
 
   listing      no meeting of any board has been listed for that long, past or upcoming (a frozen listing)
-  board        the governing board has no meeting for that long while other meetings keep being listed
-               (often the board was renamed in the listing: St. Cloud's council moved to "General")
+  board        the governing board has no meeting for that long, and none listed soon, while other
+               meetings keep being listed (often the board was renamed in the listing)
   items        the board keeps meeting but no agenda items have been stored for that long (the
                meetings carry no files, or the items aren't being read)
   renamed      in the last RENAME_DAYS days, more meetings named after the board ("City Council Meeting")
@@ -41,7 +41,7 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-from .jurisdictions import FLORIDA, JURISDICTIONS
+from .jurisdictions import FLORIDA, JURISDICTIONS, NOT_OWN
 
 QUIET_FLOOR = 28      # days; never flag a shorter silence
 DEFAULT_GAP = 30      # days; used when the board met fewer than three times in the last year
@@ -113,6 +113,10 @@ def government(slug: str, name: str, platform: str, meetings_rows: list[dict], i
     limit = threshold(gap)
     newest_listed = max((m["date"] for m in ms), default=None)
     newest_board = past_board[-1]["date"] if past_board else None
+    # A board meeting already listed within the quiet window means the board isn't missing from the listing,
+    # only between meetings (Dec 1, 2026: Mary Esther met Nov 2 and lists Dec 8).
+    soon = (today + timedelta(days=limit)).isoformat()
+    next_board = min((m["date"] for m in board if t < m["date"] <= soon), default=None)
     item_dates = sorted({i["date"][:10] for i in items_rows
                          if i.get("date") and not i.get("is_section") and i["date"][:10] <= t})
     rows_for = {i.get("event_id") for i in items_rows}
@@ -123,18 +127,21 @@ def government(slug: str, name: str, platform: str, meetings_rows: list[dict], i
     elif _ago(newest_listed, today) > limit:
         problems.append({"kind": "listing", "text": f"The listing ends on {newest_listed}: no meeting of any "
                          f"board, past or upcoming, after it (usually a meeting every {gap:g} days)."})
-    elif not past_board or _ago(newest_board, today) > limit:
+    elif (not past_board or _ago(newest_board, today) > limit) and not next_board:
         later = [m for m in ms if m["date"] <= t and (not newest_board or m["date"] > newest_board)]
         names = []
         for m in sorted(later, key=lambda m: m["date"], reverse=True):
             if m["label"] not in names:
                 names.append(m["label"])
-        problems.append({"kind": "board", "text": (
-            (f"No governing-board meeting since {newest_board}" if newest_board else "No governing-board meeting listed")
-            + f", though {len(later)} other meeting{'' if len(later) == 1 else 's'} {'is' if len(later) == 1 else 'are'} listed after it, such as "
-            + "; ".join(f'"{n}"' for n in names[:3])
-            + ". The board may have been renamed in the listing.")})
-    elif not newest_items or _ago(newest_items, today) > limit:
+        since = f"No governing-board meeting since {newest_board}" if newest_board else "No governing-board meeting listed"
+        if later:
+            text = (since + f", though {len(later)} other meeting{'' if len(later) == 1 else 's'} "
+                    f"{'is' if len(later) == 1 else 'are'} listed after it, such as "
+                    + "; ".join(f'"{n}"' for n in names[:3]) + ". The board may have been renamed in the listing.")
+        else:
+            text = since + f", and none is listed for the next {limit} days (usually a meeting every {gap:g} days)."
+        problems.append({"kind": "board", "text": text})
+    elif past_board and (not newest_items or (_ago(newest_items, today) > limit and newest_board > newest_items)):
         after = [m for m in past_board if not newest_items or m["date"] > newest_items]
         no_files = [m for m in after if m["files"] == 0]
         headings = [m for m in after if m["files"] and m["event_id"] in rows_for]
@@ -156,8 +163,10 @@ def government(slug: str, name: str, platform: str, meetings_rows: list[dict], i
     if body and ms:
         since = (today - timedelta(days=RENAME_DAYS)).isoformat()
         named = re.compile(r"\b" + re.escape(body) + r"\b", re.I)
+        not_own = re.compile(NOT_OWN)  # joint meetings, agenda reviews and the like are left out on purpose
         recent = [m for m in ms if since <= m["date"] <= t]
-        elsewhere = [m for m in recent if not rx.match(m["label"]) and named.search(m["label"].rsplit(" (", 1)[0])]
+        elsewhere = [m for m in recent if not rx.match(m["label"]) and named.search(m["label"].rsplit(" (", 1)[0])
+                     and not not_own.search(m["label"])]
         matched = [m for m in recent if rx.match(m["label"])]
         if len(elsewhere) >= 2 and len(elsewhere) > len(matched):
             heads = sorted({m["label"].rsplit(" (", 1)[-1].rstrip(")") for m in elsewhere})

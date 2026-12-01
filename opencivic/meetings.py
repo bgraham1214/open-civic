@@ -62,17 +62,41 @@ def _main_board(county: str, body: str) -> bool:
     return bool(re.match(rx, (body or "").strip())) if rx else _commission(body)
 
 
+def _neg_clock(t: str) -> tuple[int, ...]:
+    """Earlier start times rank higher; an unknown time ranks last."""
+    m = re.match(r"\s*(\d{1,2}):(\d{2})\s*([AaPp])?", t or "")
+    if not m:
+        return (-99, -99)
+    h = int(m.group(1)) % 12 + (12 if (m.group(3) or "").lower() == "p" else 0) if m.group(3) else int(m.group(1))
+    return (-h, -int(m.group(2)))
+
+
 def meeting_info(data: Path) -> dict[tuple[str, str], dict]:
     """(county, date) -> the County Commission meeting record: time, place, status, official page.
-    When a day has several Commission meetings, the one with a published agenda wins."""
+    When a day has several Commission meetings, the one with a published agenda wins, then the earlier one,
+    and "_all" keeps every one of them so the page can link each (Dec 1, 2026: Santa Rosa's 8:30 regular
+    meeting and 5:00 rezoning meeting share a date and a page)."""
     out: dict[tuple[str, str], dict] = {}
+    every: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for m in load(data)["meetings"]:
         if not _main_board(m["county"], m.get("body") or ""):
             continue
         k = (m["county"], m["date"])
-        rank = (bool(m.get("agenda_url")), (m.get("agenda_status") or "").lower() != "cancelled")
+        every[k].append(m)
+        rank = (bool(m.get("agenda_url")), (m.get("agenda_status") or "").lower() not in ("cancelled", "hidden"),
+                _neg_clock(m.get("time", "")))
         if k not in out or rank > out[k]["_rank"]:
             out[k] = {**m, "_rank": rank}
+    for k, ms in every.items():
+        seen, alls = set(), []
+        for m in sorted(ms, key=lambda m: (tuple(-x for x in _neg_clock(m.get("time", ""))), m.get("body") or "")):
+            url = m.get("portal_url") or m.get("agenda_url") or ""
+            if url and url in seen:
+                continue
+            seen.add(url)
+            alls.append(m)
+        if len(alls) > 1:
+            out[k]["_all"] = alls
     from .council import meeting_info as city_info
     out.update(city_info(data))
     return out
@@ -282,11 +306,23 @@ def meeting_page(county: str, d: str, rows: list[dict], has_people: bool, prev_n
                 "shows what was on the agenda, not what was decided. Open the official record for the outcome.</p>")
     when = ""
     if info and (upcoming or not voted):
-        place = ", ".join(x for x in (info.get("time", "").strip(), (info.get("location") or "").strip()) if x)
-        official = info.get("portal_url") or info.get("agenda_url") or ""
-        when = ('<p class="learn"><strong>When and where:</strong> ' + _e(weekday_date(d))
-                + (f", {_e(place)}" if place else "") + "."
-                + (f' <a href="{_e(official)}">Official meeting page</a>' if official else "") + "</p>")
+        def one(m: dict) -> tuple[str, str]:
+            place = ", ".join(x for x in ((m.get("time") or "").strip(), (m.get("location") or "").strip()) if x)
+            return place, m.get("portal_url") or m.get("agenda_url") or ""
+        if info.get("_all"):  # several board meetings that day: each with its own time and official page
+            parts = []
+            for m in info["_all"]:
+                place, official = one(m)
+                name = (m.get("body") or "").rsplit(" (", 1)[0].strip() or "Meeting"
+                parts.append(_e(name) + (f", {_e(place)}" if place else "")
+                             + (f' (<a href="{_e(official)}">official page for this meeting</a>)' if official else ""))
+            when = ('<p class="learn"><strong>When and where:</strong> ' + _e(weekday_date(d))
+                    + f", {len(parts)} meetings: " + "; ".join(parts) + ". This page lists the items of all of them.</p>")
+        else:
+            place, official = one(info)
+            when = ('<p class="learn"><strong>When and where:</strong> ' + _e(weekday_date(d))
+                    + (f", {_e(place)}" if place else "") + "."
+                    + (f' <a href="{_e(official)}">Official meeting page</a>' if official else "") + "</p>")
     big = ""
     if biggest[0] >= 100_000 and biggest[1]:
         big = (f'<p class="learn">Largest dollar amount at this meeting: <strong>{dollars(biggest[0])}</strong>, '

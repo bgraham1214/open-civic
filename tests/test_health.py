@@ -125,6 +125,32 @@ class Government(unittest.TestCase):
         r = self.check(ev, items[:20], body="City Commission", platform="legistar", rx=r"^City Commission$")
         self.assertEqual(kinds(r), ["items"])
 
+    def test_board_meeting_listed_soon_is_not_flagged(self):
+        # Dec 1, 2026: Mary Esther met Nov 2 and lists Dec 8; a gap between meetings, not a missing board
+        ms = cc_meetings(every(14, date(2025, 1, 6), date(2026, 10, 12)))
+        later = cc_meetings(["2027-01-04"], first_id=800)  # listed, but past the quiet window
+        r = self.check(ms + later, cc_items(ms))
+        self.assertEqual(kinds(r), ["board"])
+        self.assertIn("none is listed for the next 28 days", r["problems"][0]["text"])
+        self.assertNotIn("such as .", r["problems"][0]["text"])
+        soon = cc_meetings(["2026-12-01"], first_id=900)
+        self.assertEqual(self.check(ms + soon + later, cc_items(ms))["problems"], [])
+
+    def test_no_items_flag_without_a_board_meeting_after_the_items(self):
+        ms = cc_meetings(every(14, date(2025, 1, 6), date(2026, 10, 12))) + cc_meetings(["2026-12-01"], first_id=900)
+        r = self.check(ms, cc_items([m for m in ms if m["date"] <= TODAY.isoformat()]))
+        self.assertEqual(r["problems"], [])
+
+    def test_agenda_reviews_are_not_a_rename(self):
+        # Gainesville files "Agenda Review City Commission Meeting" under its own heading; left out on purpose
+        rx = r"^.*\((?:City\ Commission\ Meeting)\s*\)$"
+        ms = cc_meetings(every(14, date(2025, 1, 6), date(2026, 11, 19)), category="City Commission Meeting",
+                         name="City Commission Meeting")
+        rev = cc_meetings(every(7, date(2026, 8, 3), date(2026, 11, 16)), category="Agenda Review City Commission Meeting",
+                          name="Agenda Review City Commission Meeting", first_id=500)
+        r = self.check(ms + rev, cc_items(ms), body="City Commission", rx=rx)
+        self.assertEqual(r["problems"], [])
+
     def test_no_meetings_at_all(self):
         self.assertEqual(kinds(self.check([], [])), ["listing"])
 

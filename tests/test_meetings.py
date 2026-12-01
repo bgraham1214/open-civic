@@ -69,6 +69,25 @@ class Meetings(unittest.TestCase):
         self.assertIn("The county lists this meeting as cancelled", gone)
         self.assertIn("EventCancelled", gone)
 
+    def test_several_board_meetings_on_one_day_each_get_a_link(self):
+        # Dec 1, 2026: Santa Rosa's 8:30 regular meeting and 5:00 rezoning meeting share a date and a page
+        from opencivic.explain import explain
+        row = {"item": {"key": "k", "date": "2026-01-22", "title": "Rezoning request", "matter_type": ""},
+               "votes": [], "facts": None, "x": explain("Rezoning request")}
+        a = {"time": "08:30", "location": "BOCC Boardroom", "body": "Commission Regular Meeting (General)",
+             "portal_url": "https://example.test/event/1611/files", "agenda_status": ""}
+        b = {"time": "17:00", "location": "BOCC Boardroom", "body": "Commission Special Rezoning Meeting (General)",
+             "portal_url": "https://example.test/event/1526/files", "agenda_status": ""}
+        page = meetings.meeting_page("hernando", "2026-01-22", [row], True, ("", ""), {**a, "_all": [a, b]}, "2026-11-09")
+        self.assertIn("2 meetings: Commission Regular Meeting, 08:30, BOCC Boardroom", page)
+        self.assertIn('Commission Special Rezoning Meeting, 17:00, BOCC Boardroom (<a href="https://example.test/event/1526/files">', page)
+        self.assertIn("This page lists the items of all of them.", page)
+        self.assertEqual(meetings._neg_clock("08:30") > meetings._neg_clock("17:00"), True)
+        self.assertEqual(meetings._neg_clock("5:30 PM") > meetings._neg_clock(""), True)
+        self.assertEqual(meetings._neg_clock("9:00 AM") > meetings._neg_clock("5:30 PM"), True)
+        self.assertEqual(meetings._neg_clock("12:00 PM") > meetings._neg_clock("1:00 PM"), True)
+        self.assertEqual(meetings._neg_clock("17:00"), meetings._neg_clock("5:00 PM"))
+
     def test_pasco_meetings_named_by_place_are_commission_meetings(self):
         self.assertTrue(meetings._commission("Board of County Commissioners, Dade City"))
         self.assertTrue(meetings._commission("Board of County Commissioners Workshop, New Port Richey"))

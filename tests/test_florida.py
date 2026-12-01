@@ -120,3 +120,62 @@ class BoardNames(unittest.TestCase):
         self.assertTrue(pk.match("City Commission Budget Workshop #2 (General)"))
         self.assertFalse(pk.match("Community Redevelopment Agency Meeting (General)"))
         self.assertFalse(pk.match("Planning Board Meeting (Planning Board)"))
+
+
+class OwnName(unittest.TestCase):
+    """Dec 1, 2026: about 40 CivicClerk governments file some of their board's own meetings under "General"
+    or another heading; a meeting whose name starts with the board's name is the board's (own_name_rx)."""
+
+    def rx(self, slug):
+        import re
+        from opencivic.jurisdictions import JURISDICTIONS as J
+        return re.compile(J[slug]["board_rx"])
+
+    def test_board_meetings_under_other_headings(self):
+        cases = {
+            "stcloud": ["City Council Meeting (General)", "Special Council Meeting (General)",
+                        "9/17/2026 Special Council Meeting (General)", "Council Workshop (General)",
+                        "9/17/2026 Special City Council Meeting (City Council)"],
+            "deland": ["City Commission Regular Meeting (General)"],
+            "parkland": ["June 17, 2026 City Commission Meeting - Canceled (General)",
+                         "August 20, 2025 City Commission Meeting (Rescheduled from August 6, 2025) (General)",
+                         "September 10, 2025 INITIAL Public Hearing on FY 2026 Budget and City Commission Meeting (General)"],
+            "fortmyersbeach": ["Town Council - January 8, 2025 (General)"],
+            "daniabeach": ["Final Budget Hearing and Regular City Commission Meeting (Budget Public Hearing)"],
+            "clewiston": ["Final Budget Hearing & City Commission Regular Meeting (General)"],
+            "flaglercounty": ["January 14, 2026 Commission Regular Meeting - 5pm (General)"],
+            "leecounty": ["Lee Board of County Commissioners Strategic Planning Workshop (General)"],
+            "santarosacounty": ["Commission Special Rezoning Meeting (General)"],
+            "jupiterisland": ["Town Commission Meeting March 25, 2026 (General)"],
+            "palmsprings": ["Village Council Meeting (Final Budget Hearing) (General)"],
+            "leesburg": ['City  Commission "Organizational" Meeting (General)'],
+            "gainesville": ["City Commission Special Meeting (City Commission Special Meeting)"],
+        }
+        for slug, labels in cases.items():
+            for label in labels:
+                self.assertTrue(self.rx(slug).match(label), (slug, label))
+
+    def test_other_bodies_and_meetings_left_out(self):
+        cases = {
+            "stcloud": ["Economic Development Advisory Committee (General)", "Community Redevelopment Agency Meeting (General)",
+                        "10/8/2026 Add On Item (General)"],
+            "deland": ["Planning Commission (General)", "Council on Aging (General)", "Commission on Aging (General)"],
+            "titusville": ["Student Advisory Council (General)", "Titusville Environmental Commission (General)",
+                           "Canceled - City Council Agenda Review Meeting (Virtual) (General)"],
+            "zephyrhills": ["Mayor's Youth Council Meeting (General)", "Joint Meeting - City Council & Planning Commission (General)"],
+            "gainesville": ["Agenda Review City Commission Meeting (Agenda Review City Commission Meeting)",
+                            "Nature Centers Commission Meeting (Nature Centers Commission Meeting)"],
+            "jacksonvillebeach": ["Council Briefing (Council Briefing)"],
+            "pensacola": ["City Council Agenda Conference (City Council Agenda Conference)"],
+            "winterpark": ["City Commission Executive Closed Session (General)"],
+            "santarosacounty": ["Commission Committee Meeting (General)", "Tourist Development Council (General)",
+                                "TO BE RESCHEDULED - Commission Special Rezoning Meeting (General)"],
+            "highlandscounty": ["Board of County Commissioners Meeting of the Special Districts (General)"],
+            "miamisprings": ["Local Planning Agency (City Council sits as LPA) (General)"],
+            "ladylake": ["Town Commission Meeting (Event Video Part 2 of 3) (General)"],
+            "alachua": ["Joint City Commission and Board of Canvassers Meeting (General)"],
+            "mountdora": ["June 9, 2025 Lake County Board of County Commissioners Charter County Workshop (General)"],
+        }
+        for slug, labels in cases.items():
+            for label in labels:
+                self.assertFalse(self.rx(slug).match(label), (slug, label))

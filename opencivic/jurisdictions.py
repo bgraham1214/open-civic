@@ -101,14 +101,53 @@ COUNTIES = [k for k, j in JURISDICTIONS.items() if j.get("govt", "county") == "c
 FLORIDA: list[dict] = json.loads((Path(__file__).parent / "florida.json").read_text("utf-8"))
 
 
-def _board_rx(names: list[str], platform: str = "legistar", names_rx: str = "") -> str:
+# A CivicClerk meeting filed under another category is still the governing board's own when its name
+# starts with the board's name ("City Council Meeting (General)", "Special Commission Meeting (Special
+# Meeting)", "June 17, 2026 City Commission Meeting (General)"). Found Dec 1, 2026: about 40 of the 84
+# CivicClerk governments file some of their board's meetings under "General" or another heading, mostly
+# budget hearings, special meetings and workshops; St. Cloud, DeLand, Parkland, Fort Myers Beach,
+# DeFuniak Springs and Bay Harbor Islands most of their regular meetings. Before the name: dates,
+# "CANCELLED", the place's name (Lee's "Lee Board of County Commissioners ...") and the words below
+# ("Final Budget Hearing & City Commission Regular Meeting"). Another body's meeting never starts with
+# the board's name ("Planning Commission", "Student Advisory Council", "Mayor's Youth Council").
+# NOT_OWN leaves out meetings that are the board's but not its own business meeting, or that would
+# double another: joint meetings with other bodies, closed sessions, agenda reviews and briefings that
+# preview the next meeting, the canvassing board, the board sitting for special districts, video parts.
+NOT_OWN = (r"(?i:\bjoint\b|\bexecutive\b|\bclosed\b|\bshade\b|attorney.client|agenda review|agenda conference|"
+           r"briefing|\bcommittee\b|event video|canvass|\bdistricts?\b|training|bargaining|sunshine|sits as|"
+           r"to be rescheduled)")
+_DATE = (r"(?:\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|(?:January|February|March|April|May|June|July|August|September|"
+         r"October|November|December)\.? \d{1,2},? \d{4})")
+_LEAD = (r"(?i:Regular|Special|Called|Emergency|Organizational|Workshop|Initial|Final|Tentative|First|Second|"
+         r"Public|Hearing|on|FY|\d{4}|Budget|and|&)")
+
+
+def own_name_rx(body: str, place: str = "") -> str:
+    """A meeting name that starts with the governing board's name, after dates and qualifiers."""
+    words = body.split()
+    if body == "Board of County Commissioners":  # Flagler: "Commission Regular Meeting"; Santa Rosa: "Commission Special ..."
+        core = r"(?:Board\s+of\s+County\s+Commissioners|(?:County\s+)?Commission)"
+    else:  # "City Council" -> "City Council", "Council"; "Town Commission" -> also the misspelt "Commision"
+        last = "Commiss?ion" if words[-1] == "Commission" else re.escape(words[-1])
+        core = rf"(?:{re.escape(words[0])}\s+)?{last}" if len(words) == 2 else re.escape(body)
+    where = rf"(?:{re.escape(place)}\s+)?" if place else ""
+    return (rf"(?!.*{NOT_OWN})(?:(?:{_DATE}|CANCELL?ED:?|Cancell?ed\s*-)\s*)*(?:{_LEAD}\s+)*{where}{core}\b"
+            r"(?!\s+(?:on|of|for)\b).*\([^()]*\)")
+
+
+def _board_rx(names: list[str], platform: str = "legistar", names_rx: str = "", body: str = "",
+              place: str = "") -> str:
     alt = "(?:" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + ")"
     # CivicClerk meetings are listed as "Meeting name (Category)"; the category says whose meeting it is.
     # Some clerks later file the board's meetings under another category ("General"): names_rx (florida.json)
     # names those meetings by their own name (Nov 18, 2026: Santa Rosa's "Commission Regular Meeting" and
-    # Palatka's "City Commission Meeting" in "General" were skipped from Dec 2025 and Sep 2026 on).
+    # Palatka's "City Commission Meeting" in "General" were skipped from Dec 2025 and Sep 2026 on), and so,
+    # for every government, does own_name_rx (Dec 1, 2026).
     if platform == "civicclerk":
-        return rf"^(?:.*\({alt}\s*\)|(?:{names_rx})\s*\(.*\))$" if names_rx else rf"^.*\({alt}\s*\)$"
+        others = [f"(?:{names_rx})\\s*\\(.*\\)"] if names_rx else []
+        if body:
+            others.append(own_name_rx(body, place))
+        return rf"^(?:.*\({alt}\s*\)" + "".join("|" + o for o in others) + ")$"
     return f"^{alt}$"
 
 
@@ -129,7 +168,8 @@ for _f in FLORIDA:
         "name": _f["name"], "short": _f["short"], "body": _f["body"], "county": _f["county"], "areas": [],
         "groups": [f"{_f['platform']}:{_f['account']}"], "since": "2025-01-01",
         "govt": "county" if _f["kind"] == "county" else "city", "kind": _f["kind"],
-        "board_rx": _board_rx(_f["boards"], _f["platform"], _f.get("names_rx", "")), "coverage": _coverage(_f), "florida": True,
+        "board_rx": _board_rx(_f["boards"], _f["platform"], _f.get("names_rx", ""), _f["body"], _f["place"]),
+        "coverage": _coverage(_f), "florida": True,
         "platform": _f["platform"], "votes": _f["platform"] == "legistar",
     }
 
