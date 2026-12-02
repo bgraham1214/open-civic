@@ -161,6 +161,21 @@ class Packets(unittest.TestCase):
         p2 = "      B)   FLORIDA CITY WEEK PROCLAMATION\nII.   COMMENTS FROM CITIZENS\n      (Please Limit to 3 Minutes. Any citizen)\n"
         self.assertEqual(len(agendapdf.agenda_pages(["I.  PRESENTATIONS\n A)  X\n", p2], "2026-10-12")), 2)
 
+    def test_a_packets_backup_pages_after_the_agenda(self):  # Indian Harbour Beach, Highlands
+        agenda = "AGENDA\nNovember 5, 2026\n1.  Approve a contract.\n"
+        statute = "MOTOR VEHICLES STATE UNIFORM TRAFFIC CONTROL\n(3)  A county or municipality may prohibit the operation\n"
+        # a packet (it has bookmarks): a page without the agenda's date or the word "agenda" on top is backup
+        self.assertEqual(len(agendapdf.agenda_pages([agenda, statute], "2026-11-05", packet=True)), 1)
+        # a long plain agenda's pages often start mid-item (Lee County's 20 pages): kept
+        self.assertEqual(len(agendapdf.agenda_pages([agenda, "4.   Approve Petition to Vacate at Flamingo Drive\n"],
+                                                    "2026-11-05", packet=False)), 2)
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "a.pdf"
+            f.write_bytes(b"%PDF-1.7\n1 0 obj << /Type /Catalog /Pages 2 0 R /Outlines 9 0 R >> endobj")
+            self.assertTrue(agendapdf.has_bookmarks(f))
+            f.write_bytes(b"%PDF-1.7\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj")
+            self.assertFalse(agendapdf.has_bookmarks(f))
+
     def test_another_bodys_agenda(self):
         for title in ("AGENDA\nFINANCE ADVISORY BOARD\nREGULAR MEETING", "CRA MEETING\nZEPHYRHILLS, FLORIDA",
                       "City of Tarpon Springs\nFirefighters' Pension Trust Fund\nAGENDA",

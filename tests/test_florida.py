@@ -179,3 +179,25 @@ class OwnName(unittest.TestCase):
         for slug, labels in cases.items():
             for label in labels:
                 self.assertFalse(self.rx(slug).match(label), (slug, label))
+
+    def test_other_bodies_filed_under_the_boards_category(self):
+        # Dec 1, 2026: 234 meetings with items in 27 governments were other bodies' (CRA boards, advisory boards,
+        # pension boards, planning and zoning) filed under the governing board's category
+        out = {
+            "lakecounty": ["Mt. Plymouth-Sorrento CRA Board Meeting (Board of County Commissioners)",
+                           "Public Lands and Trails Acquisition Advisory Committee (Board of County Commissioners)"],
+            "mountdora": ["January 15, 2025 Planning and Zoning Commission (City Council Regular Session)"],
+            "wiltonmanors": ["Finance Advisory Board (City Commission)"],
+            "clermont": ["Parking Garage Special Technical Committee (City Council Meeting)"],
+            "tarponsprings": ["Fire Pension Board Meeting (City Council)"],
+            "jacksonvillebeach": ["Joint City Council/CRA Workshop (City Council)"],
+        }
+        for slug, labels in out.items():
+            for label in labels:
+                self.assertFalse(self.rx(slug).match(label), (slug, label))
+        keep = {"cocoabeach": ["City Commission & CRA Meeting (City Commission)", "Regular Meeting (City Commission)"],
+                "lakecounty": ["Board of County Commissioners Regular Meeting (Board of County Commissioners)",
+                               "Regular Meeting (Board of County Commissioners)"]}
+        for slug, labels in keep.items():
+            for label in labels:
+                self.assertTrue(self.rx(slug).match(label), (slug, label))

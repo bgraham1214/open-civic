@@ -122,8 +122,17 @@ _LEAD = (r"(?i:Regular|Special|Called|Emergency|Organizational|Workshop|Initial|
          r"Public|Hearing|on|FY|\d{4}|Budget|and|&)")
 
 
-def own_name_rx(body: str, place: str = "") -> str:
-    """A meeting name that starts with the governing board's name, after dates and qualifiers."""
+# Another body's meeting filed under the governing board's category (Dec 1, 2026: 234 meetings in 27 governments,
+# among them Lake County's Mt. Plymouth-Sorrento CRA board, Clermont's technical advisory committees, Mount Dora's
+# Planning and Zoning Commission, Wilton Manors' Finance Advisory Board, Ocean Ridge's Planning & Zoning board): left
+# out unless its name starts with the board's own ("City Commission & CRA Meeting" stays)
+OTHER_BODY_NAME = (r"(?i:\bCRA\b|redevelopment agency|advisory|committee|planning (?:and|&) zoning|zoning board|"
+                   r"board of adjustment|code enforcement|magistrate|task force|pension|retirement|trust fund|"
+                   r"library board|\bjoint\b)")
+
+
+def own_start(body: str, place: str = "") -> str:
+    """The start of a meeting name that is the governing board's own: dates and qualifiers, then its name."""
     words = body.split()
     if body == "Board of County Commissioners":  # Flagler: "Commission Regular Meeting"; Santa Rosa: "Commission Special ..."
         core = r"(?:Board\s+of\s+County\s+Commissioners|(?:County\s+)?Commission)"
@@ -131,8 +140,13 @@ def own_name_rx(body: str, place: str = "") -> str:
         last = "Commiss?ion" if words[-1] == "Commission" else re.escape(words[-1])
         core = rf"(?:{re.escape(words[0])}\s+)?{last}" if len(words) == 2 else re.escape(body)
     where = rf"(?:{re.escape(place)}\s+)?" if place else ""
-    return (rf"(?!.*{NOT_OWN})(?:(?:{_DATE}|CANCELL?ED:?|Cancell?ed\s*-)\s*)*(?:{_LEAD}\s+)*{where}{core}\b"
-            r"(?!\s+(?:on|of|for)\b).*\([^()]*\)")
+    return (rf"(?:(?:{_DATE}|CANCELL?ED:?|Cancell?ed\s*-)\s*)*(?:{_LEAD}\s+)*{where}{core}\b"
+            r"(?!\s+(?:on|of|for)\b)")
+
+
+def own_name_rx(body: str, place: str = "") -> str:
+    """A meeting name that starts with the governing board's name, after dates and qualifiers."""
+    return rf"(?!.*{NOT_OWN}){own_start(body, place)}.*\([^()]*\)"
 
 
 def _board_rx(names: list[str], platform: str = "legistar", names_rx: str = "", body: str = "",
@@ -147,7 +161,8 @@ def _board_rx(names: list[str], platform: str = "legistar", names_rx: str = "", 
         others = [f"(?:{names_rx})\\s*\\(.*\\)"] if names_rx else []
         if body:
             others.append(own_name_rx(body, place))
-        return rf"^(?:.*\({alt}\s*\)" + "".join("|" + o for o in others) + ")$"
+        other = rf"(?!(?!{own_start(body, place)})[^()]*?{OTHER_BODY_NAME})" if body else ""
+        return rf"^(?:{other}.*\({alt}\s*\)" + "".join("|" + o for o in others) + ")$"
     return f"^{alt}$"
 
 

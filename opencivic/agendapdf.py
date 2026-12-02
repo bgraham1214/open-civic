@@ -28,7 +28,9 @@ import subprocess
 from datetime import date
 from pathlib import Path
 
-READER = 1  # bump to re-read every stored PDF agenda when the rules change
+from .region import PUBLIC_COMMENT_SECTION
+
+READER = 2  # bump to re-read every stored PDF agenda when the rules change
 
 # "1." "12." "A." "a." "iv." "6.1" "6.1." "5.A." "2.B." "1)" "(a)"; "3  ORDINANCES" (no dot, a column gap)
 _NUM = (r"(?P<num>\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]))+\.?|\d{1,2}[.)]|(?:XI{1,3}|XIV|XV|IX|VI{1,3}|IV|II{1,2})[.)]|[A-Z][.)]"
@@ -117,12 +119,21 @@ def page_count(path: Path) -> int:
     return int(m.group(1)) if m else 0
 
 
+def has_bookmarks(path: Path) -> bool:
+    """Whether the PDF has an outline (bookmarks). Agenda packets do (agenda software bookmarks each item and its
+    backup); a long plain agenda doesn't (Dec 1: every packet among 22 long files had them; Escambia's 34-page,
+    Lee's 20-page and Nassau's 19-page agendas didn't). Read from the file's own catalog, without a PDF library."""
+    return re.search(rb"/Outlines\s+\d+\s+0\s+R", path.read_bytes()) is not None
+
+
 def read(path: Path, meeting_date: str) -> list[dict]:
     """The agenda's rows. In a file of more than SHORT pages, the agenda may be followed by its packet: it's read
     only until another document starts (agenda_pages).
     A shorter file is all agenda (items name other dates, "Minutes of September 24, 2026"; Wilton Manors)."""
     pages = pdf_pages(path)
-    return parse(agenda_pages(pages, meeting_date) if page_count(path) > SHORT else pages)
+    if page_count(path) <= SHORT:
+        return parse(pages)
+    return parse(agenda_pages(pages, meeting_date, packet=has_bookmarks(path)))
 
 
 def pdf_pages(path: Path, last: int = MAX_PAGES) -> list[str]:
@@ -132,7 +143,7 @@ def pdf_pages(path: Path, last: int = MAX_PAGES) -> list[str]:
     return out.stdout.split("\f")[:last] if out.returncode == 0 else []
 
 
-def agenda_pages(pages: list[str], meeting_date: str) -> list[str]:
+def agenda_pages(pages: list[str], meeting_date: str, packet: bool = False) -> list[str]:
     """In a packet, the pages that are the agenda: page 1, then each page until one is another document (a short
     line among its first lines names minutes, a memo or a staff report, or they hold a full date other than the
     meeting's) or holds no numbered item."""
@@ -146,6 +157,12 @@ def agenda_pages(pages: list[str], meeting_date: str) -> list[str]:
         # another meeting), not in an item's wording ("September 30, 2026"; Escambia)
         other_date = any(_dates(x) - {meeting_date} for x in lines[:3] if len(x) <= 50 and not ITEM.match(x))
         if not lines or any(OTHER_DOC.search(x) for x in heads) or other_date:
+            break
+        # an agenda's later pages carry its date or the word "agenda" at the top ("Regular City Council Agenda /
+        # Tuesday, December 9, 2025 Page 2"); a statute or a contract in the packet doesn't (Indian Harbour Beach,
+        # Highlands, Dec 1)
+        if packet and seen_items and not (meeting_date in _dates(" ".join(lines[:4]))
+                                          or re.search(r"\bagenda\b", " ".join(lines[:4]), re.I)):
             break
         has = any(ITEM.match(_norm(x)) or ITEM.match(x.strip()) for x in p.splitlines())
         if seen_items and not has:
@@ -295,8 +312,12 @@ def parse(pages: list[str], rules: bool = True) -> list[dict]:
         if "caps0" in r:  # a numbered ALL-CAPS line is a heading only over deeper items ("2. TOURISM DISCUSSION": an item)
             r.pop("caps0")
             if not (nxt and not nxt["is_section"] and nxt["level"] > 0):
-                before = next((x["title"] for x in reversed(rows[:i]) if x["is_section"] and not
-                               PROCEDURAL.match(x["title"]) and "caps0" not in x), "")
+                # the section it belongs to: the last real heading, unless that was procedure or a public-comment
+                # heading, which a numbered top-level entry ends ("4. PUBLIC PARTICIPATION" then "5. APPROVAL OF
+                # MINUTES"; Holly Hill)
+                prev = next((x for x in reversed(rows[:i]) if x["is_section"] and "caps0" not in x), None)
+                before = prev["title"] if prev and not (PROCEDURAL.match(prev["title"]) or PUBLIC.match(prev["title"])
+                                                        or PUBLIC_COMMENT_SECTION.match(prev["title"])) else ""
                 r["is_section"], r["section"] = False, before
                 for x in rows[i + 1:]:
                     if x["section"] != r["title"]:
