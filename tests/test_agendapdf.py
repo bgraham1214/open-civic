@@ -125,6 +125,25 @@ A.   General Guidelines for Appearance Before the BOCC
         self.assertFalse([r for r in rows if "Jane" in r["title"]])  # never emitted
         self.assertTrue([r for r in rows if "Acme Paving" in r["title"] and not r["is_section"]])
 
+    def test_quoted_law_and_item_reports_are_not_items(self):  # Indian Harbour Beach, Nassau, Highlands (Dec 1)
+        page = """5.   First Reading of Ordinance 2025-04: Low-speed vehicles on city streets.
+
+     MOTOR VEHICLES STATE UNIFORM TRAFFIC CONTROL
+     (3)  A county or municipality may prohibit the operation of low-speed vehicles or mini trucks on any road.
+     (4)  The Department of Transportation may prohibit the operation of low-speed vehicles.
+
+     NOW THEREFORE, BE IT DECLARED
+     a.   "sparklers" as defined in Section 791.01(8), Fla. Stat.;
+
+     STATEMENT OF ISSUE
+     l.   SCRUTINIZED COMPANIES: The Contractor shall refrain from any of the prohibited business activities.
+6.   Approve a contract with Acme Paving LLC.
+"""
+        got = [g[2] for g in items([page])]
+        self.assertEqual(len(got), 2, got)
+        self.assertTrue(got[0].startswith("First Reading of Ordinance 2025-04"))
+        self.assertFalse(any("may prohibit" in g or "sparklers" in g or "SCRUTINIZED" in g for g in got))
+
     def test_one_topic_agenda_in_capitals(self):  # Longwood, DeFuniak Springs
         page = """  1.  CALL TO ORDER
   2.  REVIEW AND DISCUSS THE PROPOSED BUDGET FOR FISCAL YEAR 2025-

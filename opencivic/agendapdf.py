@@ -30,7 +30,7 @@ from pathlib import Path
 
 from .region import PUBLIC_COMMENT_SECTION
 
-READER = 2  # bump to re-read every stored PDF agenda when the rules change
+READER = 3  # bump to re-read every stored PDF agenda when the rules change
 
 # "1." "12." "A." "a." "iv." "6.1" "6.1." "5.A." "2.B." "1)" "(a)"; "3  ORDINANCES" (no dot, a column gap)
 _NUM = (r"(?P<num>\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]))+\.?|\d{1,2}[.)]|(?:XI{1,3}|XIV|XV|IX|VI{1,3}|IV|II{1,2})[.)]|[A-Z][.)]"
@@ -58,6 +58,12 @@ RECOMMEND = re.compile(r"^(?:that the (?:board|council|commission|city|town|coun
                        r"staff recommend|action requested:|requested action:)", re.I)
 # ... and a lettered list after it ("...the following action ...: A. Approve or deny ...") is its wording, not more items
 ACTION_LIST = re.compile(r"(?:following|as follows|that the (?:board|council|commission)\b)[^:]{0,600}:\s*$", re.I)
+# Headings of an item's report or a law's text, not of the agenda: what's under them isn't agenda items (Highlands'
+# "STATEMENT OF ISSUE" over a contract's lettered terms; Nassau's "NOW THEREFORE, BE IT DECLARED" over an
+# ordinance's lettered definitions; Dec 1)
+REPORT_HEAD = re.compile(r"^(?:statement of (?:the )?issue|background|fiscal impact|staff (?:analysis|comments)|analysis|"
+                         r"summary|attachments?|exhibits?|whereas\b|now,? therefore|be it (?:ordained|resolved|declared)|"
+                         r"section \d|definitions?)\b", re.I)
 NONE_SCHEDULED = re.compile(r"\s*(?:[-\u2013:]\s*)?(?:there are no items scheduled|no items|none)\.?\s*$", re.I)
 # Title Case lines that are headings (the ALL-CAPS ones are found by case)
 HEADINGS = re.compile(
@@ -243,6 +249,8 @@ def parse(pages: list[str], rules: bool = True) -> list[dict]:
                 pending = line
                 continue
             m = ITEM.match(line if not re.match(r"^\d{1,2}\s{2,}", raw.strip()) else raw.strip())
+            if m and m.group("num").startswith("("):  # "(3) A county or municipality may ...": a quoted clause
+                m = None
             if m and (NOTICE.match(m.group("text")) or (cur and not prev_blank and m.group("text")[:1].islower())):
                 m = None  # "1) to Residential ..." inside an ordinance's wording goes on the item (Lake City)
             if m:
@@ -344,6 +352,10 @@ def parse(pages: list[str], rules: bool = True) -> list[dict]:
     # under a roll call or an invocation, a list of names (bullets, sub-items) isn't items
     rows = [r for r in rows if not (not r["is_section"] and PROCEDURAL.match(r["section"] or "")
                                     and (r["level"] > 0 or _style(r["outline"], []) == "bullet"))]
+    for r in rows:  # a top-level item ends an item report or a law's text; what's deeper in it isn't items
+        if not r["is_section"] and r["level"] == 0 and REPORT_HEAD.match(r["section"] or ""):
+            r["section"] = ""
+    rows = [r for r in rows if r["is_section"] or not REPORT_HEAD.match(r["section"] or "")]
     # nothing under a public-comment heading is emitted (the guardrail: residents who speak are never stored)
     rows = [r for r in rows if r["is_section"] or not PUBLIC.match(r["section"] or "")]
     out = []
