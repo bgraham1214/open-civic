@@ -1,0 +1,445 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="readthedocs-addons-api-version" content="1"><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usage &mdash; civic-scraper  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=9a2dae69"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <script src="_static/js/versions.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced configuration" href="advanced_config.html" />
+    <link rel="prev" title="Getting started" href="install.html" /> 
+<script async type="text/javascript" src="/_/static/javascript/readthedocs-addons.js"></script><meta name="readthedocs-project-slug" content="civic-scraper" /><meta name="readthedocs-version-slug" content="stable" /><meta name="readthedocs-resolver-filename" content="/usage.html" /><meta name="readthedocs-http-status" content="200" /></head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            civic-scraper
+          </a>
+              <div class="switch-menus">
+                <div class="version-switch"></div>
+                <div class="language-switch"></div>
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="install.html">Getting started</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Usage</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#find-a-site-to-scrape">Find a site to scrape</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#command-line">Command line</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#getting-help">Getting help</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#basic-usage">Basic usage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#download-documents">Download documents</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scrape-by-date">Scrape by date</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scrape-multiple-sites">Scrape multiple sites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#store-scraping-artifacts">Store scraping artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#putting-it-all-together">Putting it all together</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#custom-scripts">Custom scripts</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scrape-metadata">Scrape metadata</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#export-metadata-to-csv">Export metadata to CSV</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#download-assets">Download assets</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">Scrape by date</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#advanced-configuration">Advanced configuration</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#metadata-csv">Metadata CSV</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#changing-the-download-location">Changing the download location</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="advanced_config.html">Advanced configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="releasing.html">Releasing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="reference.html">Reference</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">civic-scraper</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Usage</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/usage.md.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="usage">
+<span id="id1"></span><h1>Usage<a class="headerlink" href="#usage" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p><em>civic-scraper</em> provides a command-line tool and underlying Python library
+that can be used to fetch metadata about government documents and help
+download those documents.</p>
+<p>The command-line tool makes it easy to get started scraping for basic
+use cases, while the Python library offers a wider range of options
+for use in custom scripts.</p>
+<p>Government agendas and other files downloaded by <em>civic-scraper</em> are saved to a
+a standard – but <a class="reference internal" href="advanced_config.html#customize-cache-dir"><span class="std std-ref">configurable</span></a> – location in
+the user’s home directory (<code class="code docutils literal notranslate"><span class="pre">~/.civic-scraper</span></code> on Linux/Mac).</p>
+<p>Below are more details on using the <a class="reference internal" href="#cli"><span class="std std-ref">Command line</span></a> as well as
+writing <a class="reference internal" href="#custom-scripts"><span class="std std-ref">Custom scripts</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">civic-scraper</span></code> currently supports scraping of five software <a class="reference external" href="https://github.com/biglocalnews/civic-scraper/tree/master/civic_scraper/platforms">platforms</a>: Civic Clerk, Civic Plus, Granicus,
+Legistar and PrimeGov.</p>
+</div>
+</section>
+<section id="find-a-site-to-scrape">
+<span id="find-a-site"></span><h2>Find a site to scrape<a class="headerlink" href="#find-a-site-to-scrape" title="Link to this heading"></a></h2>
+<p>Before you can start scraping government documents, you must first pinpoint
+URLs for one or more agencies of interest. Alternatively, you may want
+to review our lists of known <a class="reference external" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQaa2mt0aXGN-gMT1LHgYzDbzrxwF1aQBKCkY5QMoUGlAbFVrv47FaMwPdiISx-kdedTY8_6fiJ0Vi3/pubhtml">Civic Plus sites</a> or <a class="reference external" href="https://docs.google.com/spreadsheets/d/1YVn5C0nN_aAITIBGMhNiulnLpF5eo5fF6gpZTQ4oWU8/edit?usp=sharing">Legistar sites</a> to
+see if any agencies in your area use one of these platforms.</p>
+<p>In addition to Civic Plus and Legistar, <em>civic-scraper</em> currently supports
+Civic Clerk, Granicus and PrimeGov.</p>
+<p>If your target agency uses one of these <a class="reference external" href="https://github.com/biglocalnews/civic-scraper/tree/master/civic_scraper/platforms">platforms</a>, you should be able to scrape the
+site by writing a Python script that uses the appropriate platform scraper class.</p>
+<p>If your agency site is not currently supported, you can try reaching out
+to us to see if the platform is on our development roadmap. We also
+welcome <a class="reference internal" href="contributing.html#contributing"><span class="std std-ref">open-source contributions</span></a> if you want to
+add support for a new platform.</p>
+</section>
+<section id="command-line">
+<span id="cli"></span><h2>Command line<a class="headerlink" href="#command-line" title="Link to this heading"></a></h2>
+<p>Once you <a class="reference internal" href="install.html#install"><span class="std std-ref">install</span></a> <em>civic-scraper</em> and
+<a class="reference internal" href="#find-a-site"><span class="std std-ref">find a site to scrape</span></a>, you’re ready to begin
+using the command-line tool.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To test drive examples below, you should replace <code class="code docutils literal notranslate"><span class="pre">&lt;site</span> <span class="pre">URL&gt;</span></code> with
+a URL to a Civic Plus site, e.g. <a class="reference external" href="http://nc-nashcounty.civicplus.com/AgendaCenter">http://nc-nashcounty.civicplus.com/AgendaCenter</a>.</p>
+</div>
+<section id="getting-help">
+<h3>Getting help<a class="headerlink" href="#getting-help" title="Link to this heading"></a></h3>
+<p><em>civic-scraper</em> provides a <code class="code docutils literal notranslate"><span class="pre">scrape</span></code> subcommand as the primary way to
+fetch metadata and files from government sites. You can use the tool’s <code class="code docutils literal notranslate"><span class="pre">--help</span></code>
+flag to get details on the available options:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">civic</span><span class="o">-</span><span class="n">scraper</span> <span class="n">scrape</span> <span class="o">--</span><span class="n">help</span>
+</pre></div>
+</div>
+</section>
+<section id="basic-usage">
+<h3>Basic usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h3>
+<p>By default, <em>civic-scraper</em> checks a site for meetings that occur on the current
+day and generates a metadata CSV listing information about any available meeting
+agendas or minutes:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Scrape current day and generate metadata CSV</span>
+<span class="n">civic</span><span class="o">-</span><span class="n">scraper</span> <span class="n">scrape</span> <span class="o">--</span><span class="n">url</span> <span class="o">&lt;</span><span class="n">site</span> <span class="n">URL</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="download-documents">
+<span id="download-docs-cli"></span><h3>Download documents<a class="headerlink" href="#download-documents" title="Link to this heading"></a></h3>
+<p><em>civic-scraper</em> does not automatically download agendas or minutes by default
+since, depending on the <a class="reference internal" href="#scrape-by-date-cli"><span class="std std-ref">time period of the scrape</span></a> and size of the documents,
+this could involve a large quantity of data.</p>
+<p>You must explicitly tell <em>civic-scraper</em> to download documents by using the
+<code class="code docutils literal notranslate"><span class="pre">--download</span></code> flag, which will fetch and save agendas/minutes
+to <em>civic-scraper</em>’s <a class="reference internal" href="advanced_config.html#default-cache-dir"><span class="std std-ref">cache directory</span></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">civic</span><span class="o">-</span><span class="n">scraper</span> <span class="n">scrape</span> <span class="o">--</span><span class="n">download</span> <span class="o">--</span><span class="n">url</span> <span class="o">&lt;</span><span class="n">site</span> <span class="n">URL</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="scrape-by-date">
+<span id="scrape-by-date-cli"></span><h3>Scrape by date<a class="headerlink" href="#scrape-by-date" title="Link to this heading"></a></h3>
+<p><em>civic-scraper</em> provides the ability to set a date range to support
+scraping documents from meetings in the past:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Scrape docs from meetings in January 2020</span>
+<span class="n">civic</span><span class="o">-</span><span class="n">scraper</span> <span class="n">scrape</span> \
+  <span class="o">--</span><span class="n">start</span><span class="o">-</span><span class="n">date</span><span class="o">=</span><span class="mi">2020</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">01</span> \
+  <span class="o">--</span><span class="n">end</span><span class="o">-</span><span class="n">date</span><span class="o">=</span><span class="mi">2020</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">31</span> \
+  <span class="o">--</span><span class="n">url</span> <span class="o">&lt;</span><span class="n">site</span> <span class="n">URL</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="scrape-multiple-sites">
+<h3>Scrape multiple sites<a class="headerlink" href="#scrape-multiple-sites" title="Link to this heading"></a></h3>
+<p>If you need to scrape more than one site at a time,
+you can supply a CSV containing URLs to <em>civic-scraper</em>.</p>
+<p>The input CSV must store site URLs in a column called <code class="docutils literal notranslate"><span class="pre">url</span></code>,
+similar to the list of <a class="reference external" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQaa2mt0aXGN-gMT1LHgYzDbzrxwF1aQBKCkY5QMoUGlAbFVrv47FaMwPdiISx-kdedTY8_6fiJ0Vi3/pubhtml">known sites for the Civic Plus platform</a>.</p>
+<p>Let’s say we have a <em>ca_examples.csv</em> with two agencies in California:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">state</span><span class="p">,</span><span class="n">url</span>
+<span class="n">ca</span><span class="p">,</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">ca</span><span class="o">-</span><span class="n">alpinecounty</span><span class="o">.</span><span class="n">civicplus</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">AgendaCenter</span>
+<span class="n">ca</span><span class="p">,</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">ca</span><span class="o">-</span><span class="n">anaheim</span><span class="o">.</span><span class="n">civicplus</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">AgendaCenter</span>
+</pre></div>
+</div>
+<p>You can scrape both sites by supplying the CSV’s path to the
+<code class="code docutils literal notranslate"><span class="pre">--urls-file</span></code> flag:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Scrape current day for URLs listed in CSV (should contain &quot;url&quot; field)</span>
+<span class="n">civic</span><span class="o">-</span><span class="n">scraper</span> <span class="n">scrape</span> <span class="o">--</span><span class="n">urls</span><span class="o">-</span><span class="n">file</span> <span class="n">ca_examples</span><span class="o">.</span><span class="n">csv</span>
+</pre></div>
+</div>
+</section>
+<section id="store-scraping-artifacts">
+<span id="cache-artifacts-cli"></span><h3>Store scraping artifacts<a class="headerlink" href="#store-scraping-artifacts" title="Link to this heading"></a></h3>
+<p>As part of the scraping process, <em>civic-scraper</em>
+acquires “intermediate” file artifacts such as
+HTML pages with links to meeting agendas and minutes.</p>
+<p>We believe it’s important to keep such file
+artifacts for the sake of transparency and reproducibility.</p>
+<p>Use the <code class="code docutils literal notranslate"><span class="pre">--cache</span></code> flag to store these files in the
+<a class="reference internal" href="advanced_config.html#default-cache-dir"><span class="std std-ref">civic-scraper cache directory</span></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">civic</span><span class="o">-</span><span class="n">scraper</span> <span class="n">scrape</span> <span class="o">--</span><span class="n">cache</span>  <span class="o">--</span><span class="n">url</span> <span class="o">&lt;</span><span class="n">site</span> <span class="n">URL</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="putting-it-all-together">
+<h3>Putting it all together<a class="headerlink" href="#putting-it-all-together" title="Link to this heading"></a></h3>
+<p>The command-line options mentioned above can be used in tandem (with the
+exception of <code class="code docutils literal notranslate"><span class="pre">--url</span></code> and <code class="code docutils literal notranslate"><span class="pre">--urls-file</span></code>, which are mutually
+exclusive).</p>
+<p>For example, the below command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">civic</span><span class="o">-</span><span class="n">scraper</span> <span class="n">scrape</span> \
+  <span class="o">--</span><span class="n">cache</span> \
+  <span class="o">--</span><span class="n">download</span> \
+  <span class="o">--</span><span class="n">start</span><span class="o">-</span><span class="n">date</span><span class="o">=</span><span class="mi">2020</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">01</span> \
+  <span class="o">--</span><span class="n">end</span><span class="o">-</span><span class="n">date</span><span class="o">=</span><span class="mi">2020</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">31</span> \
+  <span class="o">--</span><span class="n">url</span> <span class="o">&lt;</span><span class="n">site</span> <span class="n">URL</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>would performing the following actions:</p>
+<ul class="simple">
+<li><p>Generate a [Metadata CSV] on available documents for meetings in January 2020</p></li>
+<li><p><a class="reference internal" href="#download-docs-cli"><span class="std std-ref">Download</span></a> agendas and minutes for meetings in the specified date range</p></li>
+<li><p><a class="reference internal" href="#cache-artifacts-cli"><span class="std std-ref">Cache</span></a> the HTML of search results pages containing links to agendas/minutes</p></li>
+</ul>
+</section>
+</section>
+<section id="custom-scripts">
+<span id="id2"></span><h2>Custom scripts<a class="headerlink" href="#custom-scripts" title="Link to this heading"></a></h2>
+<p><em>civic-scraper</em> provides an importable Python package for users who are comfortable creating their
+own scripts. The Python package provides access to a wider variety of features for
+added flexibility and support for more advanced scenarios (e.g controlling the location of downloaded
+files or avoiding download of excessively large files).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In order to use <em>civic-scraper</em> in a script, you must install the package and
+import one of the platform scraper classes. In the examples below,
+we use the <code class="code docutils literal notranslate"><span class="pre">CivicPlusSite</span></code> class. See the <a class="reference external" href="https://github.com/biglocalnews/civic-scraper/tree/master/civic_scraper/platforms">platforms</a> folder on
+GitHub for other available platform classes.</p>
+<p>Site classes may support slightly different interfaces/features
+due to differences in features on each platform.</p>
+<p>It’s a good idea to review the docstrings and methods for a class
+before attempting to use it.</p>
+</div>
+<section id="scrape-metadata">
+<h3>Scrape metadata<a class="headerlink" href="#scrape-metadata" title="Link to this heading"></a></h3>
+<p>Once you <a class="reference internal" href="install.html#install"><span class="std std-ref">install</span></a> <em>civic-scraper</em> and
+<a class="reference internal" href="#find-a-site"><span class="std std-ref">find a site to scrape</span></a>, you’re ready to begin
+using the <code class="docutils literal notranslate"><span class="pre">civic_scraper</span></code> Python package.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Below we use East Palo Alto, CA as an example. More agencies
+can be found in the list of <a class="reference external" href="https://docs.google.com/spreadsheets/d/e/2PACX-1vQaa2mt0aXGN-gMT1LHgYzDbzrxwF1aQBKCkY5QMoUGlAbFVrv47FaMwPdiISx-kdedTY8_6fiJ0Vi3/pubhtml">known sites for the Civic Plus platform</a>.</p>
+</div>
+<p>Create an instance of <code class="code docutils literal notranslate"><span class="pre">CivicPlusSite</span></code> by passing it the URL for an
+agency’s CivicPlus Agenda Center site.  Then call the <code class="code docutils literal notranslate"><span class="pre">scrape</span></code> method:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">civic_scraper.platforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">CivicPlusSite</span>
+<span class="n">url</span> <span class="o">=</span> <span class="s1">&#39;https://ca-eastpaloalto.civicplus.com/AgendaCenter&#39;</span>
+<span class="n">site</span> <span class="o">=</span> <span class="n">CivicPlusSite</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+<span class="n">assets_metadata</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">scrape</span><span class="p">()</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="code docutils literal notranslate"><span class="pre">CivicPlusSite</span></code> is an alias for more convenient import of the actual Civic Plus class
+located at <a class="reference internal" href="reference/civic_scraper.platforms.civic_plus.html#civic_scraper.platforms.civic_plus.site.Site" title="civic_scraper.platforms.civic_plus.site.Site"><code class="xref py py-class docutils literal notranslate"><span class="pre">civic_scraper.platforms.civic_plus.site.Site</span></code></a>.</p>
+</div>
+<p><a class="reference internal" href="reference/civic_scraper.platforms.civic_plus.html#civic_scraper.platforms.civic_plus.site.Site.scrape" title="civic_scraper.platforms.civic_plus.site.Site.scrape"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CivicPlusSite.scrape</span></code></a> will automatically store
+downloaded assets in the <a class="reference internal" href="advanced_config.html#default-cache-dir"><span class="std std-ref">default cache directory</span></a>.</p>
+<p>This location can be customized by <a class="reference internal" href="advanced_config.html#customize-cache-dir"><span class="std std-ref">setting an environment variable</span></a> or by passing an
+instance of <a class="reference internal" href="reference/civic_scraper.base.html#civic_scraper.base.cache.Cache" title="civic_scraper.base.cache.Cache"><code class="xref py py-class docutils literal notranslate"><span class="pre">civic_scraper.base.cache.Cache</span></code></a> to <a class="reference internal" href="reference/civic_scraper.platforms.civic_plus.html#civic_scraper.platforms.civic_plus.site.Site" title="civic_scraper.platforms.civic_plus.site.Site"><code class="xref py py-class docutils literal notranslate"><span class="pre">CivicPlusSite</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">civic_scraper.base.cache</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cache</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">civic_scraper.platforms</span><span class="w"> </span><span class="kn">import</span> <span class="n">CivicPlusSite</span>
+
+<span class="n">url</span> <span class="o">=</span> <span class="s1">&#39;https://ca-eastpaloalto.civicplus.com/AgendaCenter&#39;</span>
+
+<span class="c1"># Change output dir to /tmp</span>
+<span class="n">site</span> <span class="o">=</span> <span class="n">CivicPlusSite</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="n">Cache</span><span class="p">(</span><span class="s1">&#39;/tmp&#39;</span><span class="p">))</span>
+<span class="n">assets_metadata</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">scrape</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="export-metadata-to-csv">
+<span id="export-metadata-script"></span><h3>Export metadata to CSV<a class="headerlink" href="#export-metadata-to-csv" title="Link to this heading"></a></h3>
+<p>By default, <a class="reference internal" href="reference/civic_scraper.platforms.civic_plus.html#civic_scraper.platforms.civic_plus.site.Site.scrape" title="civic_scraper.platforms.civic_plus.site.Site.scrape"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CivicPlusSite.scrape</span></code></a> returns an <a class="reference internal" href="reference/civic_scraper.base.html#civic_scraper.base.asset.AssetCollection" title="civic_scraper.base.asset.AssetCollection"><code class="xref py py-class docutils literal notranslate"><span class="pre">AssetCollection</span></code></a>
+containing <a class="reference internal" href="reference/civic_scraper.base.html#civic_scraper.base.asset.Asset" title="civic_scraper.base.asset.Asset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Asset</span></code></a> instances.</p>
+<p>The asset instances store metadata about specific meeting agendas and
+minutes discovered on the site.</p>
+<p>To save a timestamped CSV containing metadata for available assets,
+call <a class="reference internal" href="reference/civic_scraper.base.html#civic_scraper.base.asset.AssetCollection.to_csv" title="civic_scraper.base.asset.AssetCollection.to_csv"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AssetCollection.to_csv()</span></code></a> with a target output directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Save metadata CSV</span>
+<span class="n">assets_metadata</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="s1">&#39;/tmp/civic-scraper/metadata&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="download-assets">
+<span id="download-assets-script"></span><h3>Download assets<a class="headerlink" href="#download-assets" title="Link to this heading"></a></h3>
+<p>There are two primary ways to download file assets discovered by a scrape.</p>
+<p>You can trigger downloads by passing <code class="code docutils literal notranslate"><span class="pre">download=True</span></code> to
+<a class="reference internal" href="reference/civic_scraper.platforms.civic_plus.html#civic_scraper.platforms.civic_plus.site.Site.scrape" title="civic_scraper.platforms.civic_plus.site.Site.scrape"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CivicPlusSite.scrape</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">site</span><span class="o">.</span><span class="n">scrape</span><span class="p">(</span><span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Or you can loop over the <a class="reference internal" href="reference/civic_scraper.base.html#civic_scraper.base.asset.Asset" title="civic_scraper.base.asset.Asset"><code class="xref py py-class docutils literal notranslate"><span class="pre">Asset</span> <span class="pre">instances</span></code></a>
+in an <a class="reference internal" href="reference/civic_scraper.base.html#civic_scraper.base.asset.AssetCollection" title="civic_scraper.base.asset.AssetCollection"><code class="xref py py-class docutils literal notranslate"><span class="pre">AssetCollection</span></code></a> and
+call <a class="reference internal" href="reference/civic_scraper.base.html#civic_scraper.base.asset.Asset.download" title="civic_scraper.base.asset.Asset.download"><code class="xref py py-meth docutils literal notranslate"><span class="pre">download()</span></code></a> on each with a target output directory:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">assets_metadata</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">scrape</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">asset</span> <span class="ow">in</span> <span class="n">assets_metadata</span><span class="p">:</span>
+    <span class="n">asset</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s1">&#39;/tmp/civic-scraper/assets&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3>Scrape by date<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>By default, scraping checks the site for meetings on the current day (based on a
+user’s local time).</p>
+<p>Scraping can be modified to capture assets from different date ranges by
+supplying the optional <code class="code docutils literal notranslate"><span class="pre">start_date</span></code> and/or <code class="code docutils literal notranslate"><span class="pre">end_date</span></code> arguments
+to <a class="reference internal" href="reference/civic_scraper.platforms.civic_plus.html#civic_scraper.platforms.civic_plus.site.Site.scrape" title="civic_scraper.platforms.civic_plus.site.Site.scrape"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CivicPlusSite.scrape</span></code></a>.</p>
+<p>Their values must be strings of the form <code class="code docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Scrape info from January 1-30, 2020</span>
+<span class="n">assets_metadata</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">scrape</span><span class="p">(</span><span class="n">start_date</span><span class="o">=</span><span class="s1">&#39;2020-01-01&#39;</span><span class="p">,</span> <span class="n">end_date</span><span class="o">=</span><span class="s1">&#39;2020-01-30&#39;</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The above will <em>not</em> download the assets by default. See <a class="reference internal" href="#download-assets-script"><span class="std std-ref">download assets script</span></a> for details on saving the discovered files locally.</p>
+</div>
+</section>
+<section id="advanced-configuration">
+<h3>Advanced configuration<a class="headerlink" href="#advanced-configuration" title="Link to this heading"></a></h3>
+<p>You can exercise more fine-grained control over the size and type of files to download
+using the <code class="code docutils literal notranslate"><span class="pre">file_size</span></code> and <code class="code docutils literal notranslate"><span class="pre">asset_list</span></code> arguments to
+<a class="reference internal" href="reference/civic_scraper.platforms.civic_plus.html#civic_scraper.platforms.civic_plus.site.Site.scrape" title="civic_scraper.platforms.civic_plus.site.Site.scrape"><code class="xref py py-meth docutils literal notranslate"><span class="pre">CivicPlusSite.scrape</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Download only minutes that are 20MB or smaller</span>
+<span class="n">site</span><span class="o">.</span><span class="n">scrape</span><span class="p">(</span>
+  <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+  <span class="n">file_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span>
+  <span class="n">asset_list</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;minutes&#39;</span><span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Here are more details on the parameters mentioned above:</p>
+<ul class="simple">
+<li><p><code class="code docutils literal notranslate"><span class="pre">file_size</span></code> - Limit downloads to files with max file size in megabytes.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">asset_list</span></code> -  Limit downloads to one or more [asset types]
+(described below in <a class="reference internal" href="#metadata-csv"><span class="std std-ref">Metadata CSV</span></a>). The default is to download all document types.</p></li>
+</ul>
+</section>
+</section>
+<section id="metadata-csv">
+<span id="id4"></span><h2>Metadata CSV<a class="headerlink" href="#metadata-csv" title="Link to this heading"></a></h2>
+<p><em>civic-scraper</em> provides the ability to produce a CSV of metadata about agendas, minutes and other files
+discovered during a scrape. The file is automatically generated when using the <a class="reference internal" href="#cli"><span class="std std-ref">command line</span></a>
+and can be exported using <a class="reference internal" href="reference/civic_scraper.base.html#civic_scraper.base.asset.AssetCollection.to_csv" title="civic_scraper.base.asset.AssetCollection.to_csv"><code class="xref py py-meth docutils literal notranslate"><span class="pre">AssetCollection.to_csv</span></code></a>
+in the context of a <a class="reference internal" href="#export-metadata-script"><span class="std std-ref">custom script</span></a>.</p>
+<p>The generated file contains the following information:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">url</span></code> (<em>str</em>) - The download link for an asset</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">asset_name</span></code> (<em>str</em>) - The title of an asset. Ex: City Council Special Budget Meeting - April 4, 2020</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">committee_name</span></code> (<em>str</em>) - The name of the committee that generated the asset. Ex: City Council</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">place</span></code> (<em>str</em>) - Name of the place associated with the asset (lowercased, punctuation removed). Ex: eastpaloalto</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">state_or_province</span></code> (<em>str</em>) - The lowercase two-letter abbreviation for the state or province associated with an asset</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">asset_type</span></code> (<em>str</em>) - One of the <code class="docutils literal notranslate"><span class="pre">_`asset</span> <span class="pre">types`</span></code> for meeting-related documents:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">agenda</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">minutes</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">audio</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">video</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">agenda_packet</span></code> - The exhibits and ancillary documents attached to a meeting agenda.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">captions</span></code> - The transcript of a meeting recording.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meeting_date</span></code> (<em>str</em>) - Date of meeting or blank if no meeting date given in the format <code class="code docutils literal notranslate"><span class="pre">YYYY-MM-DD</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meeting_time</span></code> (<em>str</em>) - Time of meeting or blank if no time given.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">meeting_id</span></code> (<em>str</em>) - A unique meeting ID assigned to the record.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scraped_by</span></code> (<em>str</em>) - Version of <em>civic-scraper</em> that produced the asset. Ex: <code class="docutils literal notranslate"><span class="pre">civic-scraper_0.3.0</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content_type</span></code> (<em>str</em>) - The <a class="reference external" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types">MIME type</a> of the asset. Ex: <code class="docutils literal notranslate"><span class="pre">application/pdf</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content_length</span></code> (<em>str</em>) - The size of the asset in bytes.</p></li>
+</ul>
+</section>
+<section id="changing-the-download-location">
+<span id="change-download-dir"></span><h2>Changing the download location<a class="headerlink" href="#changing-the-download-location" title="Link to this heading"></a></h2>
+<p>By default, <em>civic-scraper</em> will store downloaded agendas, minutes and
+other files in a <a class="reference internal" href="advanced_config.html#default-cache-dir"><span class="std std-ref">default directory</span></a>.</p>
+<p>You can <a class="reference internal" href="advanced_config.html#customize-cache-dir"><span class="std std-ref">customize this location</span></a> by setting
+the <code class="code docutils literal notranslate"><span class="pre">CIVIC_SCRAPER_DIR</span></code> environment variable.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-left" title="Getting started" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="advanced_config.html" class="btn btn-neutral float-right" title="Advanced configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026 Big Local News.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
