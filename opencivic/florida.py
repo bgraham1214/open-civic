@@ -27,20 +27,24 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
+import tempfile
 import time
 from dataclasses import asdict
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from . import civicclerk, legistar
 from .fetch import FetchError, HostDown, HttpFetcher
 from .jurisdictions import FLORIDA, JURISDICTIONS
 from .privacy import resident_speaker, unname_item
+from . import agendapdf
 from .region import PUBLIC_COMMENT_SECTION, narrative_line
 
 REFRESH_DAYS = 21     # meetings this recent are re-read every night
 AHEAD_DAYS = 45       # agendas are read this far ahead; later dates are calendar placeholders
+PDF_PER_NIGHT = 40    # agenda PDFs read per government per run (agendapdf.py); the backlog takes a few nights
 
 
 def _read(path: Path) -> list[dict]:
@@ -171,15 +175,34 @@ class CivicClerkGov:
     def __init__(self, f: dict, lst: Path, fetcher, today: date):
         self.f, self.tenant, self.fetcher, self.today = f, f["account"], fetcher, today
         self.rx = re.compile(JURISDICTIONS[f["slug"]]["board_rx"])
-        self.paths = {k: lst / f"civicclerk-{self.tenant}-{k}.jsonl" for k in ("meetings", "items")}
+        self.paths = {k: lst / f"civicclerk-{self.tenant}-{k}.jsonl" for k in ("meetings", "items", "pdfagendas")}
+        # agenda PDFs read (agendapdf.py): event id -> {file_id, reader, status, items, read_at}, so a file is read once
+        self.pdf = {r["event_id"]: r for r in _read(self.paths["pdfagendas"])}
+        self.pdf_todo: list = []
         self.items: dict[int, list[dict]] = {}
         for it in _read(self.paths["items"]):
             self.items.setdefault(it["event_id"], []).append(it)
         self.seen = {m["event_id"]: [f_["file_id"] for f_ in m["files"]] for m in _read(self.paths["meetings"])}
         self.meetings: list = []
         self.todo: list | None = None
-        self.stats = {"fetched": 0, "requests": 0, "errors": 0, "left": 0}
+        self.stats = {"fetched": 0, "requests": 0, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0,
+                      "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
         self.failed = False
+
+    @staticmethod
+    def agenda_file(m):
+        """The meeting's agenda PDF: the file the clerk labeled "Agenda" (not the packet, not a cancellation)."""
+        return next((f_ for f_ in m.files if (f_.kind or "").strip().lower() == "agenda"), None)
+
+    def needs_pdf(self, m) -> bool:
+        """A governing-board meeting whose CivicClerk agenda holds no items, with an agenda PDF not yet read by
+        this version of the reader."""
+        rows = self.items.get(m.event_id)
+        if rows is None or any(not it.get("is_section") and not it.get("from_pdf") for it in rows):
+            return False
+        f_ = self.agenda_file(m)
+        done = self.pdf.get(m.event_id)
+        return bool(f_) and not (done and done["file_id"] == f_.file_id and done["reader"] == agendapdf.READER)
 
     def list_events(self) -> None:
         try:
@@ -201,6 +224,10 @@ class CivicClerkGov:
             if m.event_id not in self.items or m.date >= fresh_from or self.seen.get(m.event_id) != files:
                 todo.append(m)
         self.todo = sorted(todo, key=lambda m: m.date, reverse=True)
+        horizon = (self.today + timedelta(days=AHEAD_DAYS)).isoformat()
+        self.pdf_todo = sorted((m for m in self.meetings if m.agenda_id and m.files and m.date <= horizon
+                                and self.rx.match(f"{m.name} ({m.category})") and self.needs_pdf(m)),
+                               key=lambda m: m.date, reverse=True)
 
     def step(self, max_requests: int, budget: Budget) -> None:
         used = 0
@@ -209,7 +236,16 @@ class CivicClerkGov:
             try:
                 raw = self.fetcher.get_json(civicclerk.meeting_url(self.tenant, m.agenda_id))
                 used += 1
-                self.items[m.event_id] = civicclerk.parse_agenda_items(self.tenant, m, raw)
+                rows = civicclerk.parse_agenda_items(self.tenant, m, raw)
+                prev = self.items.get(m.event_id) or []
+                f_ = self.agenda_file(m)
+                done = self.pdf.get(m.event_id)
+                if (not any(not it.get("is_section") for it in rows) and any(it.get("from_pdf") for it in prev)
+                        and f_ and done and done["file_id"] == f_.file_id and done["reader"] == agendapdf.READER):
+                    rows = prev  # the agenda PDF already read: keep its items while the file is the same
+                self.items[m.event_id] = rows
+                if self.needs_pdf(m) and m not in self.pdf_todo:
+                    self.pdf_todo.insert(0, m)
                 self.stats["fetched"] += 1
             except HostDown as e:
                 print(f"{self.tenant}: {e}", file=sys.stderr)
@@ -217,15 +253,62 @@ class CivicClerkGov:
             except (FetchError, KeyError, TypeError, ValueError) as e:
                 print(f"{self.tenant}: meeting {m.event_id}: {e}", file=sys.stderr)
                 self.stats["errors"] += 1
+        while (self.pdf_todo and not self.todo and used < max_requests and budget.left() and not self.failed
+               and self.stats["pdf_read"] < PDF_PER_NIGHT):
+            m = self.pdf_todo.pop(0)
+            try:
+                used += self.read_pdf(m)
+            except HostDown as e:
+                print(f"{self.tenant}: {e}", file=sys.stderr)
+                self.failed = True
+            except FileNotFoundError:  # pdftotext isn't installed here: leave the PDFs for a run that has it
+                print(f"::warning::{self.tenant}: pdftotext missing; agenda PDFs not read", file=sys.stderr)
+                self.pdf_todo = []
+            except (FetchError, OSError, subprocess.SubprocessError, ValueError) as e:
+                print(f"{self.tenant}: agenda PDF for meeting {m.event_id}: {e}", file=sys.stderr)
+                self.stats["errors"] += 1
         self.stats["requests"] += used
         budget.requests += used
         self.stats["left"] = len(self.todo or [])
+        if self.stats["pdf_read"] >= PDF_PER_NIGHT:
+            self.pdf_todo = []  # the rest wait for the next night (the ledger shows what's done)
+        self.stats["pdf_left"] = sum(1 for m in self.meetings if m.agenda_id and m.files
+                                     and self.rx.match(f"{m.name} ({m.category})") and self.needs_pdf(m))
+
+    def read_pdf(self, m) -> int:
+        """Read one meeting's agenda PDF into its items (agendapdf.py). Returns the requests used."""
+        f_ = self.agenda_file(m)
+        body = self.fetcher.get_bytes(f_.download_url)
+        rec = {"event_id": m.event_id, "file_id": f_.file_id, "reader": agendapdf.READER,
+               "read_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "items": 0}
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as fh:
+            fh.write(body)
+            fh.flush()
+            path = Path(fh.name)
+            if not body.startswith(b"%PDF-"):
+                rec["status"] = "not_pdf"
+            elif not agendapdf.is_board_agenda(agendapdf.pdf_pages(path, 1)):
+                rec["status"] = "not_board"  # another body's agenda filed under the board's category
+                self.stats["pdf_not_board"] += 1
+            else:
+                rows = agendapdf.items_for(self.tenant, m, path, f_.file_id, f_.download_url)
+                n = sum(1 for r in rows if not r["is_section"])
+                rec["status"], rec["items"] = ("read" if n else "empty"), n
+                if n:
+                    self.items[m.event_id] = rows
+                    self.stats["pdf_items"] += n
+                else:
+                    self.stats["pdf_empty"] += 1
+        self.pdf[m.event_id] = rec
+        self.stats["pdf_read"] += 1
+        return 1
 
     def save(self) -> None:
         if not self.meetings:
             return
         live = {m.event_id for m in self.meetings}
         _write([asdict(m) for m in self.meetings], self.paths["meetings"])
+        _write([r for k, r in sorted(self.pdf.items()) if k in live], self.paths["pdfagendas"])
         _write([unname_item(it) for eid, its in self.items.items() if eid in live for it in its
                 if it.get("is_section") or not (PUBLIC_COMMENT_SECTION.match((it.get("section") or "").strip())
                                                  or resident_speaker(it))],
@@ -261,7 +344,7 @@ def collect(data: Path, minutes: float, first: int, slice_: int, only: set[str] 
 
     def backfill(group: list) -> None:
         while budget.left():
-            waiting = [g for g in group if g.todo and not g.failed]
+            waiting = [g for g in group if (g.todo or getattr(g, "pdf_todo", None)) and not g.failed]
             if not waiting:
                 return
             for g in waiting:
@@ -291,7 +374,9 @@ def collect(data: Path, minutes: float, first: int, slice_: int, only: set[str] 
                "complete": sum(1 for g in govs if g.todo == [] and not g.failed),
                "unfinished": {g.f["slug"]: len(g.todo) for g in govs if g.todo},
                "failed": [g.f["slug"] for g in govs if g.failed],
-               "not_reached": [g.f["slug"] for g in govs if g.todo is None and not g.failed]}
+               "not_reached": [g.f["slug"] for g in govs if g.todo is None and not g.failed],
+               "agenda_pdfs": {k: sum(g.stats.get(k, 0) for g in govs) for k in
+                               ("pdf_read", "pdf_items", "pdf_not_board", "pdf_empty", "pdf_left")}}
     return summary
 
 

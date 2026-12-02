@@ -30,6 +30,16 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
+      - name: Install PDF tools (agenda PDFs, agendapdf.py)
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq -o Acquire::Retries=3 \
+              && sudo apt-get install -y -qq -o Acquire::Retries=3 poppler-utils >/dev/null && exit 0
+            echo "::warning::poppler-utils install attempt $i failed; retrying in a minute"
+            sleep 60
+          done
+          echo "::warning::poppler-utils not installed: agenda PDFs won't be read this run"
       - name: Collect
         run: |
           set -o pipefail

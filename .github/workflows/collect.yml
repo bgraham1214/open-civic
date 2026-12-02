@@ -120,6 +120,16 @@ jobs:
           python -m opencivic.weblinks list --account oakhillfl -o out/weblinks-oakhillfl.jsonl 2>&1 \
             | tee out/weblinks-log.txt
 
+      - name: Install PDF tools (agenda PDFs, agendapdf.py)
+        continue-on-error: true
+        run: |
+          for i in 1 2 3; do
+            sudo apt-get update -qq -o Acquire::Retries=3 \
+              && sudo apt-get install -y -qq -o Acquire::Retries=3 poppler-utils >/dev/null && exit 0
+            echo "::warning::poppler-utils install attempt $i failed; retrying in a minute"
+            sleep 60
+          done
+          echo "::warning::poppler-utils not installed: agenda PDFs won't be read this run"
       # Every other Florida government we can read (opencivic/florida.json), newest meetings first. A
       # government's first collection takes thousands of requests, so this works inside a time budget
       # and picks up where it left off the next night.
