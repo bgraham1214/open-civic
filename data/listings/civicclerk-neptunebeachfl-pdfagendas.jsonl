@@ -20,6 +20,7 @@
 {"event_id": 2146, "file_id": 2160, "items": 16, "read_at": "2026-12-02T01:17:57Z", "reader": 4, "status": "read"}
 {"event_id": 2147, "file_id": 2177, "items": 12, "read_at": "2026-12-02T01:17:56Z", "reader": 4, "status": "read"}
 {"event_id": 2148, "file_id": 2190, "items": 15, "read_at": "2026-12-02T01:17:55Z", "reader": 4, "status": "read"}
+{"event_id": 2167, "file_id": 2081, "items": 10, "read_at": "2026-12-02T06:04:12Z", "reader": 4, "status": "read"}
 {"event_id": 2174, "file_id": 2106, "items": 0, "read_at": "2026-12-02T00:09:24Z", "reader": 1, "status": "not_board"}
 {"event_id": 2179, "file_id": 2118, "items": 5, "read_at": "2026-12-02T01:18:01Z", "reader": 4, "status": "read"}
 {"event_id": 2180, "file_id": 2137, "items": 4, "read_at": "2026-12-02T01:17:59Z", "reader": 4, "status": "read"}
