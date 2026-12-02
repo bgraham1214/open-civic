@@ -81,6 +81,9 @@ class Restrictions(unittest.TestCase):
             "request to allow Restricted Sales and Services, specifically a self-serve ice machine, within an AGRR District.",
             "A request to for reconsideration of a required condition in Resolution 25-294 ... Construction activities "
             "would be restricted to daylight hours.",
+            # a wastewater permit category, not a rule on people (Lake City, Dec 1)
+            "Task Order 13 to determine the feasibility of converting said site into a restricted public access land "
+            "application effluent disposal site",
         ):
             self.assertEqual(spot(text), [], text)
         # a moratorium that lists conditional use approvals among what it pauses is still one

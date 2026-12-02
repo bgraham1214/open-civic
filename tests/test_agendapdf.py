@@ -137,12 +137,16 @@ A.   General Guidelines for Appearance Before the BOCC
 
      STATEMENT OF ISSUE
      l.   SCRUTINIZED COMPANIES: The Contractor shall refrain from any of the prohibited business activities.
+
+     Contractor Information
+     g.   INDEMNIFICATION: The Contractor shall be fully liable to the extent permitted by law.
 6.   Approve a contract with Acme Paving LLC.
 """
         got = [g[2] for g in items([page])]
         self.assertEqual(len(got), 2, got)
         self.assertTrue(got[0].startswith("First Reading of Ordinance 2025-04"))
-        self.assertFalse(any("may prohibit" in g or "sparklers" in g or "SCRUTINIZED" in g for g in got))
+        self.assertFalse(any("may prohibit" in g or "sparklers" in g or "SCRUTINIZED" in g or "INDEMNIFICATION" in g
+                             for g in got))
 
     def test_one_topic_agenda_in_capitals(self):  # Longwood, DeFuniak Springs
         page = """  1.  CALL TO ORDER

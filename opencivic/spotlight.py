@@ -83,6 +83,7 @@ NOT_RESTRICT_RX = re.compile(
     r"\bvariance\b|"                                            # one applicant's relief from the code
     # Dec 1, 2026: one applicant's own request, quoting a use or a condition ("Conditional Use request to allow
     # Restricted Sales and Services"; a condition "restricted to daylight hours"); not a new rule
+    r"restricted public access\s+(?:land application|reuse|effluent|spray)|"  # a wastewater site type (Lake City, Dec 1)
     r"\bconditional use request\b|\brequest\w* (?:to )?(?:for )?(?:the )?reconsideration of (?:a |the )?(?:required )?conditions?\b",
     re.I)
 UNDO_RX = re.compile(r"\b(?:repeal\w*|remov\w*|eliminat\w*|strik\w*|lift\w*|rescind\w*|end(?:s|ing)?|expir\w*|"

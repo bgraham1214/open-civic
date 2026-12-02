@@ -30,7 +30,7 @@ from pathlib import Path
 
 from .region import PUBLIC_COMMENT_SECTION
 
-READER = 3  # bump to re-read every stored PDF agenda when the rules change
+READER = 4  # bump to re-read every stored PDF agenda when the rules change
 
 # "1." "12." "A." "a." "iv." "6.1" "6.1." "5.A." "2.B." "1)" "(a)"; "3  ORDINANCES" (no dot, a column gap)
 _NUM = (r"(?P<num>\d{1,2}(?:\.(?:\d{1,2}|[A-Za-z]))+\.?|\d{1,2}[.)]|(?:XI{1,3}|XIV|XV|IX|VI{1,3}|IV|II{1,2})[.)]|[A-Z][.)]"
@@ -63,7 +63,8 @@ ACTION_LIST = re.compile(r"(?:following|as follows|that the (?:board|council|com
 # ordinance's lettered definitions; Dec 1)
 REPORT_HEAD = re.compile(r"^(?:statement of (?:the )?issue|background|fiscal impact|staff (?:analysis|comments)|analysis|"
                          r"summary|attachments?|exhibits?|whereas\b|now,? therefore|be it (?:ordained|resolved|declared)|"
-                         r"section \d|definitions?)\b", re.I)
+                         r"section \d|definitions?|contractor information|scope of (?:work|services)|"
+                         r"(?:general |special )?terms and conditions|general conditions|special conditions)\b", re.I)
 NONE_SCHEDULED = re.compile(r"\s*(?:[-\u2013:]\s*)?(?:there are no items scheduled|no items|none)\.?\s*$", re.I)
 # Title Case lines that are headings (the ALL-CAPS ones are found by case)
 HEADINGS = re.compile(
