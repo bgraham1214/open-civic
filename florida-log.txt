@@ -1,0 +1,112 @@
+plantcity: 143 events, 1021 items, 40 votes; {"fetched": 2, "requests": 4, "errors": 0, "left": 0}
+flaglercofl: 32 meetings, 410 agenda rows; {"fetched": 3, "requests": 6, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+marionfl: 420 events, 6157 items, 4904 votes; {"fetched": 7, "requests": 12, "errors": 0, "left": 0}
+flaglerbeachfl: 200 meetings, 1277 agenda rows; {"fetched": 2, "requests": 18, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+ocala: 283 events, 2684 items, 6008 votes; {"fetched": 15, "requests": 19, "errors": 0, "left": 0}
+clewistonfl: 115 meetings, 607 agenda rows; {"fetched": 3, "requests": 12, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+pensacolafl: 351 meetings, 1304 agenda rows; {"fetched": 2, "requests": 34, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+martin: 297 events, 2001 items, 3795 votes; {"fetched": 3, "requests": 22, "errors": 0, "left": 0}
+coralgables: 703 events, 2157 items, 6300 votes; {"fetched": 1, "requests": 3, "errors": 0, "left": 0}
+highlandscofl: 186 meetings, 1502 agenda rows; {"fetched": 2, "requests": 15, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+doral: 46 events, 1425 items, 0 votes; {"fetched": 1, "requests": 3, "errors": 0, "left": 0}
+pinecrest: 63 events, 1029 items, 0 votes; {"fetched": 4, "requests": 6, "errors": 0, "left": 0}
+jacksoncofl: 111 meetings, 1632 agenda rows; {"fetched": 3, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+delraybeach: 364 events, 2403 items, 461 votes; {"fetched": 5, "requests": 8, "errors": 0, "left": 0}
+escambiacofl: 624 meetings, 3370 agenda rows; {"fetched": 3, "requests": 48, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+wellington: 159 events, 1807 items, 0 votes; {"fetched": 3, "requests": 5, "errors": 0, "left": 0}
+pinellas: 97 events, 1916 items, 8778 votes; {"fetched": 6, "requests": 9, "errors": 0, "left": 0}
+clermontfl: 129 meetings, 1345 agenda rows; {"fetched": 1, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+belleairfl: 53 events, 253 items, 752 votes; {"fetched": 1, "requests": 4, "errors": 0, "left": 0}
+indianrivercofl: 370 meetings, 3318 agenda rows; {"fetched": 4, "requests": 31, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+clearwater: 250 events, 2929 items, 3655 votes; {"fetched": 4, "requests": 7, "errors": 0, "left": 0}
+eustisfl: 136 meetings, 1223 agenda rows; {"fetched": 3, "requests": 13, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+leesburgfl: 121 meetings, 1926 agenda rows; {"fetched": 1, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+polkcountyfl: 152 events, 5914 items, 11862 votes; {"fetched": 3, "requests": 18, "errors": 0, "left": 0}
+ladylakefl: 144 meetings, 1115 agenda rows; {"fetched": 4, "requests": 17, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+cityofnorthport: 403 events, 2531 items, 3095 votes; {"fetched": 11, "requests": 15, "errors": 0, "left": 0}
+tavaresfl: 68 meetings, 1186 agenda rows; {"fetched": 4, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+venice: 202 events, 1930 items, 2699 votes; {"fetched": 4, "requests": 8, "errors": 0, "left": 0}
+leecofl: 70 meetings, 3307 agenda rows; {"fetched": 3, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+seminolecountyfl: 173 events, 1177 items, 4432 votes; {"fetched": 7, "requests": 11, "errors": 0, "left": 0}
+mountdorafl: 399 meetings, 2232 agenda rows; {"fetched": 2, "requests": 33, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+deltona: 186 events, 1982 items, 2622 votes; {"fetched": 9, "requests": 16, "errors": 0, "left": 0}
+fortmyersbeachfl: 190 meetings, 1505 agenda rows; {"fetched": 2, "requests": 20, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+brevardfl: 135 events, 2740 items, 4893 votes; {"fetched": 4, "requests": 7, "errors": 0, "left": 0}
+jupiterislandfl: 146 meetings, 1212 agenda rows; {"fetched": 0, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+broward: 40 events, 2299 items, 0 votes; {"fetched": 4, "requests": 6, "errors": 0, "left": 0}
+coconutcreek: 307 events, 642 items, 1865 votes; {"fetched": 2, "requests": 4, "errors": 0, "left": 0}
+bayharborislandsfl: 97 meetings, 956 agenda rows; {"fetched": 0, "requests": 7, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+fortlauderdale: 138 events, 2092 items, 7494 votes; {"fetched": 4, "requests": 8, "errors": 0, "left": 0}
+hallandalebeach: 142 events, 1739 items, 0 votes; {"fetched": 2, "requests": 4, "errors": 0, "left": 0}
+stuartfl: 166 meetings, 1351 agenda rows; {"fetched": 2, "requests": 14, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+tallahasseefl: 130 meetings, 282 agenda rows; {"fetched": 33, "requests": 42, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+hollywoodfl: 165 events, 1967 items, 2456 votes; {"fetched": 2, "requests": 8, "errors": 0, "left": 0}
+miamispringsfl: 110 meetings, 948 agenda rows; {"fetched": 0, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+margatefl: 244 events, 763 items, 305 votes; {"fetched": 3, "requests": 7, "errors": 0, "left": 0}
+miramar: 62 events, 566 items, 0 votes; {"fetched": 13, "requests": 15, "errors": 0, "left": 0}
+opalockafl: 116 meetings, 2549 agenda rows; {"fetched": 8, "requests": 16, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+charlottecountyfl: 51 events, 3051 items, 0 votes; {"fetched": 5, "requests": 7, "errors": 0, "left": 0}
+marcoisland: 211 events, 2119 items, 3264 votes; {"fetched": 3, "requests": 7, "errors": 0, "left": 0}
+nassaucofl: 299 meetings, 1577 agenda rows; {"fetched": 5, "requests": 32, "errors": 0, "left": 0, "pdf_read": 4, "pdf_items": 18, "pdf_not_board": 0, "pdf_empty": 2, "pdf_left": 0}
+crestviewfl: 183 meetings, 1428 agenda rows; {"fetched": 1, "requests": 16, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+maryestherfl: 55 meetings, 850 agenda rows; {"fetched": 1, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+fernandinabeachfl: 558 meetings, 2451 agenda rows; {"fetched": 5, "requests": 46, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+maitlandfl: 226 meetings, 842 agenda rows; {"fetched": 0, "requests": 18, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+destinfl: 318 meetings, 2271 agenda rows; {"fetched": 3, "requests": 27, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+apopkafl: 261 meetings, 1837 agenda rows; {"fetched": 3, "requests": 22, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+ocoeefl: 248 meetings, 1219 agenda rows; {"fetched": 1, "requests": 22, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+wintergardenfl: 319 meetings, 897 agenda rows; {"fetched": 1, "requests": 25, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+stcloudfl: 51 meetings, 1107 agenda rows; {"fetched": 1, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lakecountyfl: 298 meetings, 3294 agenda rows; {"fetched": 2, "requests": 23, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+greenacresfl: 123 meetings, 775 agenda rows; {"fetched": 2, "requests": 13, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+junobeachfl: 117 meetings, 570 agenda rows; {"fetched": 3, "requests": 12, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+kissimmeefl: 312 meetings, 1643 agenda rows; {"fetched": 15, "requests": 37, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+winterparkfl: 769 meetings, 1498 agenda rows; {"fetched": 2, "requests": 60, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+oceanridgefl: 87 meetings, 1050 agenda rows; {"fetched": 1, "requests": 9, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+jupiterfl: 235 meetings, 1313 agenda rows; {"fetched": 2, "requests": 21, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+southbayfl: 38 meetings, 1252 agenda rows; {"fetched": 2, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+loxahatcheegrovesfl: 197 meetings, 1043 agenda rows; {"fetched": 6, "requests": 24, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+palmspringsfl: 146 meetings, 850 agenda rows; {"fetched": 2, "requests": 15, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+zephyrhillsfl: 208 meetings, 1426 agenda rows; {"fetched": 1, "requests": 16, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+palmbeachfl: 271 meetings, 2262 agenda rows; {"fetched": 4, "requests": 27, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+seminolefl: 75 meetings, 1179 agenda rows; {"fetched": 3, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+bartowfl: 58 meetings, 747 agenda rows; {"fetched": 0, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+pinellasparkfl: 85 meetings, 196 agenda rows; {"fetched": 15, "requests": 21, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+palatkafl: 203 meetings, 1887 agenda rows; {"fetched": 1, "requests": 17, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+santarosacofl: 253 meetings, 2091 agenda rows; {"fetched": 1, "requests": 19, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+stpetebeachfl: 325 meetings, 1068 agenda rows; {"fetched": 3, "requests": 29, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+miltonfl: 219 meetings, 2055 agenda rows; {"fetched": 4, "requests": 20, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+casselberryfl: 84 meetings, 1356 agenda rows; {"fetched": 1, "requests": 7, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+tarponspringsfl: 405 meetings, 1964 agenda rows; {"fetched": 2, "requests": 34, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lakemaryfl: 172 meetings, 888 agenda rows; {"fetched": 2, "requests": 15, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+longwoodfl: 138 meetings, 1588 agenda rows; {"fetched": 2, "requests": 13, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+suwanneecofl: 44 meetings, 736 agenda rows; {"fetched": 2, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+staugustinefl: 173 meetings, 2021 agenda rows; {"fetched": 3, "requests": 18, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+daytonabeachshoresfl: 68 meetings, 839 agenda rows; {"fetched": 1, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+taylorcofl: 80 meetings, 1578 agenda rows; {"fetched": 5, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+wildwoodfl: 182 meetings, 2208 agenda rows; {"fetched": 5, "requests": 21, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+stluciecofl: 297 meetings, 3540 agenda rows; {"fetched": 3, "requests": 27, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+delandfl: 263 meetings, 1751 agenda rows; {"fetched": 3, "requests": 24, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+hollyhillfl: 122 meetings, 1057 agenda rows; {"fetched": 4, "requests": 15, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+defuniakspringsfl: 248 meetings, 2218 agenda rows; {"fetched": 5, "requests": 24, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+portorangefl: 220 meetings, 1930 agenda rows; {"fetched": 3, "requests": 22, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+alachuafl: 228 meetings, 1070 agenda rows; {"fetched": 1, "requests": 17, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lynnhavenfl: 74 meetings, 349 agenda rows; {"fetched": 4, "requests": 9, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+indianharbourbeachfl: 135 meetings, 402 agenda rows; {"fetched": 0, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+gainesvillefl: 271 meetings, 249 agenda rows; {"fetched": 3, "requests": 23, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+cocoafl: 201 meetings, 1683 agenda rows; {"fetched": 2, "requests": 18, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+cocoabeachfl: 225 meetings, 1125 agenda rows; {"fetched": 2, "requests": 20, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+hillsborobeachfl: 51 meetings, 719 agenda rows; {"fetched": 1, "requests": 6, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+daniabeachfl: 102 meetings, 1697 agenda rows; {"fetched": 2, "requests": 9, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lauderdalebytheseafl: 107 meetings, 1253 agenda rows; {"fetched": 2, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+melbournefl: 397 meetings, 1106 agenda rows; {"fetched": 3, "requests": 33, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+parklandfl: 145 meetings, 921 agenda rows; {"fetched": 3, "requests": 15, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+invernessfl: 77 meetings, 1330 agenda rows; {"fetched": 2, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+wiltonmanorsfl: 144 meetings, 1591 agenda rows; {"fetched": 3, "requests": 13, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lakecityfl: 206 meetings, 1633 agenda rows; {"fetched": 2, "requests": 18, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+pembrokeparkfl: 97 meetings, 1020 agenda rows; {"fetched": 37, "requests": 45, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+colliercofl: 370 meetings, 4551 agenda rows; {"fetched": 1, "requests": 34, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+neptunebeachfl: 122 meetings, 971 agenda rows; {"fetched": 2, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+jacksonvillebeachfl: 388 meetings, 1030 agenda rows; {"fetched": 5, "requests": 35, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+titusvillefl: 501 meetings, 226 agenda rows; {"fetched": 90, "requests": 128, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+{"florida": {"governments": 111, "requests": 574, "complete": 111, "unfinished": {}, "failed": [], "not_reached": [], "agenda_pdfs": {"pdf_read": 4, "pdf_items": 18, "pdf_not_board": 0, "pdf_empty": 2, "pdf_left": 0}}}

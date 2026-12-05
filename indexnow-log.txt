@@ -1,0 +1,1 @@
+{"indexnow_submitted": 247, "status": [200], "sample": ["at-a-glance.html", "brevard-county.html", "broward-county.html", "companies.html", "companies/accurate-septic-services.html"]}
