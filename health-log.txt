@@ -1,0 +1,7 @@
+::warning::City of Indian Harbour Beach (items): The board met 28 times since 2025-12-09, but no agenda items were stored for those meetings; 28 have no published file in the listing.
+::warning::Town of Bay Harbor Islands (items): The board met 2 times since 2026-09-24, but no agenda items were stored for those meetings; 2 have no published file in the listing.
+::warning::City of Miami Springs (items): The board met once since 2026-11-09, but no agenda items were stored for that meeting; 1 has no published file in the listing.
+::warning::City of Maitland (items): The board met once since 2026-11-09, but no agenda items were stored for that meeting; 1 has no published file in the listing.
+::warning::City of Bartow (listing): The listing ends on 2026-06-15: no meeting of any board, past or upcoming, after it (usually a meeting every 14 days).
+::warning::Santa Rosa County payments (unread): The newest 12 lists, filed since 2026-06-11, read 0 payment lines (a new layout?).
+{"health": {"checked": "2026-12-12", "governments": 115, "payment_sources": 3, "flagged": 6, "quiet": {"indianharbourbeach": ["items"], "bayharborislands": ["items"], "miamisprings": ["items"], "maitland": ["items"], "bartow": ["listing"], "santarosacounty": ["unread"]}}}

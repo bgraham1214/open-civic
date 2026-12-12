@@ -1,0 +1,1 @@
+{"payments": {"colliercounty": {"listed": 48, "new": 0, "changed": 0, "unchanged": 48, "errors": 0, "unread_lines": 0, "groups_wrong": 0, "boxed_pages": 0, "kept": 111810}, "santarosacounty": {"listed": 44, "new": 0, "changed": 0, "unchanged": 44, "errors": 0, "unread_lines": 0, "groups_wrong": 0, "boxed_pages": 0, "kept": 15244}}}

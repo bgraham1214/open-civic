@@ -1,0 +1,4 @@
+error: HTTP 403 for https://webapi.legistar.com/v1/hillsboroughcounty/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+error: HTTP 403 for https://webapi.legistar.com/v1/hernandocountyfl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+error: HTTP 403 for https://webapi.legistar.com/v1/cityofedgewater/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+error: HTTP 403 for https://webapi.legistar.com/v1/cityofedgewater/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'

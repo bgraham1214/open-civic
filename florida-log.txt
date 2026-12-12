@@ -1,0 +1,166 @@
+marionfl: events not updated: HTTP 403 for https://webapi.legistar.com/v1/marionfl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+marionfl: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/marionfl/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+marionfl: 420 events, 6157 items, 4904 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 5}
+ocala: events not updated: HTTP 403 for https://webapi.legistar.com/v1/ocala/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+ocala: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/ocala/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+ocala: 283 events, 2684 items, 6008 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 14}
+martin: events not updated: HTTP 403 for https://webapi.legistar.com/v1/martin/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+martin: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/martin/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+martin: 297 events, 2001 items, 3795 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 2}
+coralgables: events not updated: HTTP 403 for https://webapi.legistar.com/v1/coralgables/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+coralgables: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/coralgables/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+coralgables: 703 events, 2157 items, 6300 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 1}
+doral: events not updated: HTTP 403 for https://webapi.legistar.com/v1/doral/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+doral: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/doral/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+doral: 46 events, 1425 items, 0 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 0}
+pinecrest: events not updated: HTTP 403 for https://webapi.legistar.com/v1/pinecrest/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+pinecrest: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/pinecrest/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+pinecrest: 63 events, 1029 items, 0 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 3}
+delraybeach: events not updated: HTTP 403 for https://webapi.legistar.com/v1/delraybeach/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+delraybeach: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/delraybeach/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+delraybeach: 364 events, 2403 items, 461 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 3}
+wellington: events not updated: HTTP 403 for https://webapi.legistar.com/v1/wellington/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+wellington: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/wellington/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+wellington: 159 events, 1807 items, 0 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 2}
+pinellas: events not updated: HTTP 403 for https://webapi.legistar.com/v1/pinellas/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+pinellas: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/pinellas/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+pinellas: 97 events, 1916 items, 8778 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 4}
+belleairfl: events not updated: HTTP 403 for https://webapi.legistar.com/v1/belleairfl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+belleairfl: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/belleairfl/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+belleairfl: 53 events, 253 items, 752 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 0}
+clearwater: events not updated: HTTP 403 for https://webapi.legistar.com/v1/clearwater/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+clearwater: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/clearwater/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+jacksoncofl: 111 meetings, 1634 agenda rows; {"fetched": 2, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+clearwater: 250 events, 2929 items, 3655 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 2}
+polkcountyfl: events not updated: HTTP 403 for https://webapi.legistar.com/v1/polkcountyfl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+clermontfl: 129 meetings, 1345 agenda rows; {"fetched": 1, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+polkcountyfl: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/polkcountyfl/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+polkcountyfl: 152 events, 5914 items, 11862 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 2}
+cityofnorthport: events not updated: HTTP 403 for https://webapi.legistar.com/v1/cityofnorthport/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+cityofnorthport: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/cityofnorthport/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+cityofnorthport: 403 events, 2531 items, 3095 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 9}
+venice: events not updated: HTTP 403 for https://webapi.legistar.com/v1/venice/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+venice: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/venice/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+venice: 202 events, 1930 items, 2699 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 3}
+seminolecountyfl: events not updated: HTTP 403 for https://webapi.legistar.com/v1/seminolecountyfl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+seminolecountyfl: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/seminolecountyfl/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+seminolecountyfl: 173 events, 1177 items, 4432 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 7}
+deltona: events not updated: HTTP 403 for https://webapi.legistar.com/v1/deltona/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+deltona: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/deltona/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+deltona: 186 events, 1982 items, 2622 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 7}
+brevardfl: events not updated: HTTP 403 for https://webapi.legistar.com/v1/brevardfl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+brevardfl: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/brevardfl/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+brevardfl: 135 events, 2740 items, 4893 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 3}
+broward: events not updated: HTTP 403 for https://webapi.legistar.com/v1/broward/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+broward: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/broward/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+broward: 40 events, 2299 items, 0 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 3}
+coconutcreek: events not updated: HTTP 403 for https://webapi.legistar.com/v1/coconutcreek/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+coconutcreek: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/coconutcreek/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+coconutcreek: 307 events, 642 items, 1865 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 2}
+fortlauderdale: events not updated: HTTP 403 for https://webapi.legistar.com/v1/fortlauderdale/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+fortlauderdale: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/fortlauderdale/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+fortlauderdale: 138 events, 2092 items, 7494 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 3}
+hallandalebeach: events not updated: HTTP 403 for https://webapi.legistar.com/v1/hallandalebeach/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+hallandalebeach: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/hallandalebeach/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+hallandalebeach: 142 events, 1739 items, 0 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 1}
+hollywoodfl: events not updated: HTTP 403 for https://webapi.legistar.com/v1/hollywoodfl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+hollywoodfl: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/hollywoodfl/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+hollywoodfl: 165 events, 1967 items, 2456 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 2}
+margatefl: events not updated: HTTP 403 for https://webapi.legistar.com/v1/margatefl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+margatefl: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/margatefl/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+margatefl: 244 events, 763 items, 305 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 3}
+miramar: events not updated: HTTP 403 for https://webapi.legistar.com/v1/miramar/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+eustisfl: 136 meetings, 1247 agenda rows; {"fetched": 2, "requests": 12, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+miramar: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/miramar/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+miramar: 62 events, 566 items, 0 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 11}
+charlottecountyfl: events not updated: HTTP 403 for https://webapi.legistar.com/v1/charlottecountyfl/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+charlottecountyfl: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/charlottecountyfl/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+charlottecountyfl: 51 events, 3051 items, 0 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 5}
+marcoisland: events not updated: HTTP 403 for https://webapi.legistar.com/v1/marcoisland/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+marcoisland: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/marcoisland/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+marcoisland: 211 events, 2119 items, 3264 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 2}
+plantcity: events not updated: HTTP 403 for https://webapi.legistar.com/v1/plantcity/events?$filter=EventDate%20ge%20datetime%272025-01-01%27&$orderby=EventDate,EventId&$top=1000&$skip=0
+plantcity: office records not updated: HTTP 403 for https://webapi.legistar.com/v1/plantcity/officerecords?$filter=OfficeRecordEndDate%20ge%20datetime'2025-01-01'
+plantcity: 143 events, 1021 items, 40 votes; {"fetched": 0, "requests": 0, "errors": 1, "left": 2}
+ladylakefl: 169 meetings, 1115 agenda rows; {"fetched": 2, "requests": 17, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+indianrivercofl: 371 meetings, 3385 agenda rows; {"fetched": 4, "requests": 31, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+leesburgfl: 121 meetings, 1973 agenda rows; {"fetched": 2, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+tavaresfl: 69 meetings, 1217 agenda rows; {"fetched": 4, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+leecofl: 72 meetings, 3328 agenda rows; {"fetched": 3, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+fortmyersbeachfl: 190 meetings, 1505 agenda rows; {"fetched": 1, "requests": 19, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+mountdorafl: 399 meetings, 2266 agenda rows; {"fetched": 2, "requests": 33, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+jupiterislandfl: 146 meetings, 1247 agenda rows; {"fetched": 1, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+bayharborislandsfl: 97 meetings, 956 agenda rows; {"fetched": 0, "requests": 7, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+miamispringsfl: 111 meetings, 948 agenda rows; {"fetched": 0, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+stuartfl: 166 meetings, 1351 agenda rows; {"fetched": 2, "requests": 14, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+tallahasseefl: 130 meetings, 282 agenda rows; {"fetched": 31, "requests": 40, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+opalockafl: 142 meetings, 2557 agenda rows; {"fetched": 9, "requests": 19, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+crestviewfl: 188 meetings, 1461 agenda rows; {"fetched": 2, "requests": 18, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+maryestherfl: 55 meetings, 850 agenda rows; {"fetched": 1, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+nassaucofl: 306 meetings, 1669 agenda rows; {"fetched": 9, "requests": 32, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+destinfl: 318 meetings, 2284 agenda rows; {"fetched": 2, "requests": 26, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+fernandinabeachfl: 559 meetings, 2493 agenda rows; {"fetched": 4, "requests": 45, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+apopkafl: 261 meetings, 1837 agenda rows; {"fetched": 1, "requests": 20, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+maitlandfl: 227 meetings, 862 agenda rows; {"fetched": 1, "requests": 19, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+ocoeefl: 248 meetings, 1248 agenda rows; {"fetched": 2, "requests": 23, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+wintergardenfl: 330 meetings, 897 agenda rows; {"fetched": 2, "requests": 27, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+stcloudfl: 55 meetings, 1115 agenda rows; {"fetched": 2, "requests": 6, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+greenacresfl: 123 meetings, 775 agenda rows; {"fetched": 1, "requests": 12, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+junobeachfl: 117 meetings, 570 agenda rows; {"fetched": 7, "requests": 16, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+kissimmeefl: 312 meetings, 1674 agenda rows; {"fetched": 14, "requests": 36, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+winterparkfl: 769 meetings, 1498 agenda rows; {"fetched": 1, "requests": 59, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+oceanridgefl: 87 meetings, 1050 agenda rows; {"fetched": 1, "requests": 9, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+jupiterfl: 235 meetings, 1331 agenda rows; {"fetched": 2, "requests": 21, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+southbayfl: 38 meetings, 1252 agenda rows; {"fetched": 1, "requests": 4, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+loxahatcheegrovesfl: 198 meetings, 1058 agenda rows; {"fetched": 9, "requests": 27, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lakecountyfl: 298 meetings, 3376 agenda rows; {"fetched": 2, "requests": 23, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+palmspringsfl: 146 meetings, 850 agenda rows; {"fetched": 1, "requests": 14, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+seminolefl: 99 meetings, 1197 agenda rows; {"fetched": 4, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+zephyrhillsfl: 208 meetings, 1458 agenda rows; {"fetched": 2, "requests": 17, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+palmbeachfl: 273 meetings, 2303 agenda rows; {"fetched": 5, "requests": 28, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+pinellasparkfl: 85 meetings, 196 agenda rows; {"fetched": 15, "requests": 21, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+bartowfl: 58 meetings, 747 agenda rows; {"fetched": 0, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+stpetebeachfl: 325 meetings, 1090 agenda rows; {"fetched": 3, "requests": 29, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+palatkafl: 203 meetings, 1889 agenda rows; {"fetched": 1, "requests": 17, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+casselberryfl: 122 meetings, 1356 agenda rows; {"fetched": 0, "requests": 9, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+miltonfl: 219 meetings, 2055 agenda rows; {"fetched": 2, "requests": 18, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+santarosacofl: 253 meetings, 2149 agenda rows; {"fetched": 2, "requests": 20, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+tarponspringsfl: 406 meetings, 1992 agenda rows; {"fetched": 2, "requests": 34, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lakemaryfl: 171 meetings, 888 agenda rows; {"fetched": 2, "requests": 15, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+longwoodfl: 140 meetings, 1587 agenda rows; {"fetched": 1, "requests": 13, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+staugustinefl: 173 meetings, 2070 agenda rows; {"fetched": 4, "requests": 19, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+suwanneecofl: 44 meetings, 764 agenda rows; {"fetched": 2, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+taylorcofl: 79 meetings, 1578 agenda rows; {"fetched": 4, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+daytonabeachshoresfl: 67 meetings, 839 agenda rows; {"fetched": 1, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+wildwoodfl: 182 meetings, 2259 agenda rows; {"fetched": 3, "requests": 19, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+stluciecofl: 351 meetings, 3603 agenda rows; {"fetched": 3, "requests": 30, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+delandfl: 269 meetings, 1751 agenda rows; {"fetched": 1, "requests": 22, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+hollyhillfl: 151 meetings, 1062 agenda rows; {"fetched": 3, "requests": 16, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+portorangefl: 222 meetings, 1930 agenda rows; {"fetched": 1, "requests": 20, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+defuniakspringsfl: 253 meetings, 2286 agenda rows; {"fetched": 6, "requests": 25, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+alachuafl: 228 meetings, 1096 agenda rows; {"fetched": 2, "requests": 18, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lynnhavenfl: 89 meetings, 357 agenda rows; {"fetched": 4, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+gainesvillefl: 312 meetings, 248 agenda rows; {"fetched": 2, "requests": 25, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+indianharbourbeachfl: 135 meetings, 402 agenda rows; {"fetched": 0, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+cocoafl: 203 meetings, 1683 agenda rows; {"fetched": 1, "requests": 17, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+daniabeachfl: 102 meetings, 1697 agenda rows; {"fetched": 1, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+hillsborobeachfl: 51 meetings, 719 agenda rows; {"fetched": 1, "requests": 6, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+cocoabeachfl: 225 meetings, 1150 agenda rows; {"fetched": 2, "requests": 20, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+melbournefl: 372 meetings, 914 agenda rows; {"fetched": 2, "requests": 29, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lauderdalebytheseafl: 128 meetings, 1253 agenda rows; {"fetched": 2, "requests": 13, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+parklandfl: 145 meetings, 919 agenda rows; {"fetched": 1, "requests": 13, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+invernessfl: 77 meetings, 1360 agenda rows; {"fetched": 2, "requests": 8, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+wiltonmanorsfl: 142 meetings, 1560 agenda rows; {"fetched": 3, "requests": 13, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+pembrokeparkfl: 97 meetings, 1020 agenda rows; {"fetched": 37, "requests": 45, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+lakecityfl: 206 meetings, 1634 agenda rows; {"fetched": 1, "requests": 17, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+neptunebeachfl: 123 meetings, 971 agenda rows; {"fetched": 1, "requests": 10, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+colliercofl: 383 meetings, 4552 agenda rows; {"fetched": 1, "requests": 34, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+jacksonvillebeachfl: 402 meetings, 1030 agenda rows; {"fetched": 4, "requests": 35, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+flaglercofl: 34 meetings, 446 agenda rows; {"fetched": 2, "requests": 5, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+clewistonfl: 115 meetings, 607 agenda rows; {"fetched": 2, "requests": 11, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+flaglerbeachfl: 201 meetings, 1277 agenda rows; {"fetched": 2, "requests": 19, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+titusvillefl: 501 meetings, 234 agenda rows; {"fetched": 91, "requests": 129, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+escambiacofl: 638 meetings, 3374 agenda rows; {"fetched": 2, "requests": 48, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+pensacolafl: 351 meetings, 1348 agenda rows; {"fetched": 5, "requests": 37, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+highlandscofl: 244 meetings, 1545 agenda rows; {"fetched": 2, "requests": 20, "errors": 0, "left": 0, "pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}
+{"florida": {"governments": 111, "requests": 371, "complete": 84, "unfinished": {"marioncounty": 5, "ocala": 14, "martincounty": 2, "coralgables": 1, "pinecrest": 3, "delraybeach": 3, "wellington": 2, "pinellascounty": 4, "clearwater": 2, "polkcounty": 2, "northport": 9, "venice": 3, "seminolecounty": 7, "deltona": 7, "brevardcounty": 3, "browardcounty": 3, "coconutcreek": 2, "fortlauderdale": 3, "hallandalebeach": 1, "hollywood": 2, "margate": 3, "miramar": 11, "charlottecounty": 5, "marcoisland": 2, "plantcity": 2}, "failed": ["marioncounty", "ocala", "martincounty", "coralgables", "doral", "pinecrest", "delraybeach", "wellington", "pinellascounty", "belleair", "clearwater", "polkcounty", "northport", "venice", "seminolecounty", "deltona", "brevardcounty", "browardcounty", "coconutcreek", "fortlauderdale", "hallandalebeach", "hollywood", "margate", "miramar", "charlottecounty", "marcoisland", "plantcity"], "not_reached": [], "agenda_pdfs": {"pdf_read": 0, "pdf_items": 0, "pdf_not_board": 0, "pdf_empty": 0, "pdf_left": 0}}}
