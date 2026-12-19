@@ -1,0 +1,1 @@
+{"indexnow_submitted": 149, "status": [200], "sample": ["alachua-county.html", "at-a-glance.html", "bay-county.html", "columbia-county.html", "companies.html"]}
