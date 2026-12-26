@@ -1,0 +1,6 @@
+::warning::City of Indian Harbour Beach (items): The board met 28 times since 2025-12-09, but no agenda items were stored for those meetings; 28 have no published file in the listing.
+::warning::Town of Bay Harbor Islands (listing): The listing ends on 2026-11-12: no meeting of any board, past or upcoming, after it (usually a meeting every 16 days).
+::warning::City of Doral (listing): The listing ends on 2026-11-18: no meeting of any board, past or upcoming, after it (usually a meeting every 18 days).
+::warning::City of Bartow (listing): The listing ends on 2026-06-15: no meeting of any board, past or upcoming, after it (usually a meeting every 14 days).
+::warning::Santa Rosa County payments (unread): The newest 12 lists, filed since 2026-06-11, read 0 payment lines (a new layout?).
+{"health": {"checked": "2026-12-26", "governments": 115, "payment_sources": 3, "flagged": 5, "quiet": {"indianharbourbeach": ["items"], "bayharborislands": ["listing"], "doral": ["listing"], "bartow": ["listing"], "santarosacounty": ["unread"]}}}

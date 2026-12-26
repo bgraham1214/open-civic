@@ -1,0 +1,1 @@
+{"indexnow_submitted": 127, "status": [200], "sample": ["at-a-glance.html", "collier-county.html", "companies/second-look.html", "counties.html", "data.html"]}
