@@ -1,0 +1,18 @@
+::warning::City of Gainesville (items): The board met once since 2026-12-03, but no agenda items were stored for that meeting; 1 has no published file in the listing.
+::warning::Brevard County (items): The board met once since 2026-12-01, but no agenda items were stored for that meeting; 1 has files listed but no agenda items in the platform's format.
+::warning::City of Indian Harbour Beach (items): The board met 28 times since 2025-12-09, but no agenda items were stored for those meetings; 28 have no published file in the listing.
+::warning::City of Fort Lauderdale (listing): The listing ends on 2026-12-02: no meeting of any board, past or upcoming, after it (usually a meeting every 14 days).
+::warning::City of Hallandale Beach (board): No governing-board meeting since 2026-12-02, though 1 other meeting is listed after it, such as "HBCRA Board of Directors". The board may have been renamed in the listing.
+::warning::City of Margate (board): No governing-board meeting since 2026-12-02, though 2 other meetings are listed after it, such as "Development Review Committee"; "Employee Benefits Trust Fund". The board may have been renamed in the listing.
+::warning::City of Miramar (listing): The listing ends on 2026-11-30: no meeting of any board, past or upcoming, after it (usually a meeting every 14 days).
+::warning::City of Parkland (items): The board met once since 2026-12-02, but no agenda items were stored for that meeting; 1 has no published file in the listing.
+::warning::City of Ocala (listing): The listing ends on 2026-12-03: no meeting of any board, past or upcoming, after it (usually a meeting every 13 days).
+::warning::Town of Bay Harbor Islands (listing): The listing ends on 2026-11-12: no meeting of any board, past or upcoming, after it (usually a meeting every 16 days).
+::warning::City of Doral (listing): The listing ends on 2026-11-18: no meeting of any board, past or upcoming, after it (usually a meeting every 18 days).
+::warning::City of Apopka (items): The board met 2 times since 2026-12-02, but no agenda items were stored for those meetings; 2 have no published file in the listing.
+::warning::City of Clearwater (board): No governing-board meeting since 2026-12-03, though 2 other meetings are listed after it, such as "Community Development Board"; "Marine Advisory Board". The board may have been renamed in the listing.
+::warning::City of Bartow (listing): The listing ends on 2026-06-15: no meeting of any board, past or upcoming, after it (usually a meeting every 14 days).
+::warning::City of Lake Mary (items): The board met once since 2026-12-03, but no agenda items were stored for that meeting; 1 has no published file in the listing.
+::warning::City of Deltona (board): No governing-board meeting since 2026-12-02, though 1 other meeting is listed after it, such as "Development Review Committee". The board may have been renamed in the listing.
+::warning::Santa Rosa County payments (unread): The newest 13 lists, filed since 2026-06-11, read 0 payment lines (a new layout?).
+{"health": {"checked": "2027-01-01", "governments": 115, "payment_sources": 3, "flagged": 17, "quiet": {"gainesville": ["items"], "brevardcounty": ["items"], "indianharbourbeach": ["items"], "fortlauderdale": ["listing"], "hallandalebeach": ["board"], "margate": ["board"], "miramar": ["listing"], "parkland": ["items"], "ocala": ["listing"], "bayharborislands": ["listing"], "doral": ["listing"], "apopka": ["items"], "clearwater": ["board"], "bartow": ["listing"], "lakemary": ["items"], "deltona": ["board"], "santarosacounty": ["unread"]}}}

@@ -1,0 +1,1 @@
+{"indexnow_submitted": 176, "status": [200], "sample": ["at-a-glance.html", "brevard-county.html", "broward-county.html", "collier-county.html", "companies.html"]}
